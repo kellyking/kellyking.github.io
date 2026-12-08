@@ -1,158 +1,167 @@
 <!doctype html>
 <html lang="en" data-bs-theme="auto">
-  <head><script src="../js/bootstrap.min.js"></script>
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="Kelly King">
-    <meta name="generator" content="Hugo 0.122.0">
-    <title>Kelly King - UX Researcher</title>
+<head>
+  <script src="../js/bootstrap.min.js"></script>
 
-    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/album/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <meta name="author" content="Kelly King">
+  <meta name="generator" content="Hugo 0.122.0">
+  <title>Kelly King - UX Researcher</title>
 
-    
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
-
-<link href="../css/bootstrap.min.css" rel="stylesheet">
-<link href="../headers/headers.css" rel="stylesheet">
-<link href="../css/extra.css" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Hurricane&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/album/">
 
 
-    <style>
-      .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
+
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../headers/headers.css" rel="stylesheet">
+  <link href="../css/extra.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Hurricane&display=swap"
+    rel="stylesheet">
+
+
+  <style>
+    .bd-placeholder-img {
+      font-size: 1.125rem;
+      text-anchor: middle;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+
+    @media (min-width: 768px) {
+      .bd-placeholder-img-lg {
+        font-size: 3.5rem;
       }
+    }
 
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
-        }
-      }
+    .b-example-divider {
+      width: 100%;
+      height: 3rem;
+      background-color: rgba(0, 0, 0, .1);
+      border: solid rgba(0, 0, 0, .15);
+      border-width: 1px 0;
+      box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
+    }
 
-      .b-example-divider {
-        width: 100%;
-        height: 3rem;
-        background-color: rgba(0, 0, 0, .1);
-        border: solid rgba(0, 0, 0, .15);
-        border-width: 1px 0;
-        box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
-      }
+    .b-example-vr {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 100vh;
+    }
 
-      .b-example-vr {
-        flex-shrink: 0;
-        width: 1.5rem;
-        height: 100vh;
-      }
+    .bi {
+      vertical-align: -.125em;
+      fill: currentColor;
+    }
 
-      .bi {
-        vertical-align: -.125em;
-        fill: currentColor;
-      }
+    .nav-scroller {
+      position: relative;
+      z-index: 2;
+      height: 2.75rem;
+      overflow-y: hidden;
+    }
 
-      .nav-scroller {
-        position: relative;
-        z-index: 2;
-        height: 2.75rem;
-        overflow-y: hidden;
-      }
+    .nav-scroller .nav {
+      display: flex;
+      flex-wrap: nowrap;
+      padding-bottom: 1rem;
+      margin-top: -1px;
+      overflow-x: auto;
+      text-align: center;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
 
-      .nav-scroller .nav {
-        display: flex;
-        flex-wrap: nowrap;
-        padding-bottom: 1rem;
-        margin-top: -1px;
-        overflow-x: auto;
-        text-align: center;
-        white-space: nowrap;
-        -webkit-overflow-scrolling: touch;
-      }
+    .btn-bd-primary {
+      --bd-violet-bg: #712cf9;
+      --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
 
-      .btn-bd-primary {
-        --bd-violet-bg: #712cf9;
-        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+      --bs-btn-font-weight: 600;
+      --bs-btn-color: var(--bs-white);
+      --bs-btn-bg: var(--bd-violet-bg);
+      --bs-btn-border-color: var(--bd-violet-bg);
+      --bs-btn-hover-color: var(--bs-white);
+      --bs-btn-hover-bg: #6528e0;
+      --bs-btn-hover-border-color: #6528e0;
+      --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+      --bs-btn-active-color: var(--bs-btn-hover-color);
+      --bs-btn-active-bg: #5a23c8;
+      --bs-btn-active-border-color: #5a23c8;
+    }
 
-        --bs-btn-font-weight: 600;
-        --bs-btn-color: var(--bs-white);
-        --bs-btn-bg: var(--bd-violet-bg);
-        --bs-btn-border-color: var(--bd-violet-bg);
-        --bs-btn-hover-color: var(--bs-white);
-        --bs-btn-hover-bg: #6528e0;
-        --bs-btn-hover-border-color: #6528e0;
-        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
-        --bs-btn-active-color: var(--bs-btn-hover-color);
-        --bs-btn-active-bg: #5a23c8;
-        --bs-btn-active-border-color: #5a23c8;
-      }
+    .bd-mode-toggle {
+      z-index: 1500;
+    }
 
-      .bd-mode-toggle {
-        z-index: 1500;
-      }
+    .bd-mode-toggle .dropdown-menu .active .bi {
+      display: block !important;
+    }
+  </style>
 
-      .bd-mode-toggle .dropdown-menu .active .bi {
-        display: block !important;
-      }
 
-    </style>
+</head>
 
-    
-  </head>
-  <body>
-    <header class="p-3 text-bg-dark">
-      <div class="container">
-        <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
-          <p class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none title-name">
-            Kelly King
-          </p>
-  
-          <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
-            <li><a href="index.html" class="nav-link px-2 text-white">Work</a></li>
-            <li><a href="#" class="nav-link px-2 text-white text-underline">About</a></li>
+<body>
+  <header class="p-3 text-bg-dark">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+        <p class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none title-name">
+          Kelly King
+        </p>
 
-          </ul>
-  
-          
-  
-          
-        </div>
+        <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+          <li><a href="index.html" class="nav-link px-2 text-white">Work</a></li>
+          <li><a href="#" class="nav-link px-2 text-white text-underline">About</a></li>
+
+        </ul>
+
+
+
+
       </div>
-    </header>
+    </div>
+  </header>
 
 
 
 
-   
-
-   
 
 
 
-<main>
 
-  <section class="py-5 container cases">
-    <div class="row py-lg-5">
-      <div class="col-lg-6 col-md-8 mx-auto">
-       <h1>Greetings!</h1>
-       <p>I am a Lead UX Researcher with experience driving measurable improvements across ecommerce journeys. I partner with Product, Design, Development, and Marketing teams to uncover insights, validate ideas, and turn research into business impact. My work spans discovery, PDPs, checkout, mobile apps, holiday campaigns, and VOC programs.</p>
-       <p class="icons">
-        
-            <a href="https://www.linkedin.com/in/kellyannking/" target="_blank">LinkedIn Profile <img src="../img/LI-In-Bug.png" alt="LinkedIn"></a>
+
+
+  <main>
+
+    <section class="py-5 container cases">
+      <div class="row py-lg-5">
+        <div class="col-lg-6 col-md-8 mx-auto">
+          <h1>Greetings!</h1>
+          <p>I am a Lead UX Researcher with experience driving measurable improvements across ecommerce journeys. I
+            partner with Product, Design, Development, and Marketing teams to uncover insights, validate ideas, and turn
+            research into business impact. My work spans discovery, PDPs, checkout, mobile apps, holiday campaigns, and
+            VOC programs.</p>
+          <p class="icons">
+
+            <a href="https://www.linkedin.com/in/kellyannking/" target="_blank">LinkedIn Profile <img
+                src="../img/LI-In-Bug.png" alt="LinkedIn"></a>
             &nbsp; &nbsp;
-                <a href="https://jsfiddle.net/u/kellyking/fiddles/" target="_blank">jsFiddle <img src="../img/jsfiddle-icon-512x350-m5x0c80q.png" alt="JS Fiddle"></a>
+            <a href="https://jsfiddle.net/u/kellyking/fiddles/" target="_blank">jsFiddle <img
+                src="../img/jsfiddle-icon-512x350-m5x0c80q.png" alt="JS Fiddle"></a>
 
-       </p>
-       <div class="certs">
+          </p>
+          <div class="certs">
             <h2 class="minor-heading">Certifications</h2>
             <ul>
-              <li>IAAP WAS (International Association of Accessibility Professionals - Web Accessibility Specialist)</li>
+              <li>IAAP WAS (International Association of Accessibility Professionals - Web Accessibility Specialist)
+              </li>
               <li>Quantitative UX Research, MeasuringU</li>
               <li>UXC specializing in Interaction Design, Nielsen Norman Group</li>
               <li>Professional Certification in HCI, edX</li>
@@ -185,24 +194,30 @@
               <li>Measure impact: Conversion, engagement, revenue, UX metrics</li>
               <li>Scale insights: Share learnings with leadership & influence roadmaps</li>
             </ul>
+            <h2 class="minor-heading">Fun Stuff</h2>
+            <p><a href="../circle/index.html">Circle</a></p>
+            <p><a href="../color/index.html">Color</a></p>
+            <p><a href="../line/index.html">Line</a></p>
+            <p><a href="../weather/index.html">Weather</a></p>
           </div>
         </div>
-        </div>
-  </section>
+      </div>
+    </section>
 
 
-</main>
+  </main>
 
-<footer class="text-body-secondary py-5">
-  <div class="container">
-    <p class="float-end mb-1">
-      <a href="#">Back to top</a>
-    </p>
-    <p class="mb-1">&copy; Kelly King</p>
-    
-  </div>
-</footer>
-<script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
+  <footer class="text-body-secondary py-5">
+    <div class="container">
+      <p class="float-end mb-1">
+        <a href="#">Back to top</a>
+      </p>
+      <p class="mb-1">&copy; Kelly King</p>
 
-    </body>
+    </div>
+  </footer>
+  <script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
 </html>
