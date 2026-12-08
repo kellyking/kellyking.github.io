@@ -25,28 +25,17 @@
             position: relative;
             height: 100vh;
             background-color: whitesmoke;
+            overflow: hidden;
         }
 
-        #one {
-            width: 6px;
-            height: 2px;
-            background-color: grey;
+        .drop {
+            width: 4px;
+            height: 3px;
+            background: linear-gradient(to bottom, rgba(128, 128, 128, 0.1), rgba(100, 100, 100, 0.8));
+            border-radius: 0 0 4px 4px;
             position: absolute;
             top: 0;
-            left: 50%;
             opacity: 0;
-
-        }
-
-        #two {
-            width: 6px;
-            height: 2px;
-            background-color: grey;
-            position: absolute;
-            top: 0;
-            left: 100%;
-            opacity: 0;
-
         }
     </style>
 
@@ -55,93 +44,62 @@
 
 <body>
     <div id="main">
-        <div id="one"></div>
-        <div id="two"></div>
-        <div id="three"></div>
-        <div id="four"></div>
-        <div id="five"></div>
-        <div id="six"></div>
+        <div id="one" class="drop"></div>
+        <div id="two" class="drop"></div>
+        <div id="three" class="drop"></div>
+        <div id="four" class="drop"></div>
+        <div id="five" class="drop"></div>
+        <div id="six" class="drop"></div>
     </div>
 
     <script>
         $(document).ready(function () {
+            const container = $('#main');
 
+            function animateDrop($drop) {
+                const containerWidth = container.width();
+                const randomLeft = Math.floor(Math.random() * (containerWidth - 10));
 
+                // Randomize speed and start delay 
+                const startDelay = Math.random() * 2000;
+                const stretchDuration = 1200 + Math.random() * 600;
+                const fallDuration = 1200 + Math.random() * 600;
 
-            function placeRandomLine() {
-
-                var container = $('#main');
-                var containerWidth = container.width();
-                var randomLeft = Math.floor(Math.random() * (containerWidth));
-                var randomLeft2 = Math.floor(Math.random() * (containerWidth));
-                $('#one').css({
-                    left: randomLeft,
-                    top: 0
+                // Reset position and make visible
+                $drop.css({
+                    left: randomLeft + 'px',
+                    top: '0px',
+                    height: '3px',
+                    opacity: 1
                 });
-                $('#two').css({
-                    left: randomLeft2,
-                    top: 0
-                });
 
-                $("#one").velocity({
-                    top: 0,
-                    opacity: 1,
-                    height: "3px"
+                //  Stretch the trail downward
+                $drop.velocity({
+                    height: "45vh"
                 }, {
-                    duration: 1,
-                    delay: 0
+                    duration: stretchDuration,
+                    delay: startDelay,
+                    easing: "easeInQuad"
                 })
+                    //  Slide the stretched streak off the bottom and shrink it back into a bead
                     .velocity({
-                        height: "50vh"
+                        top: "100vh",
+                        height: "6px",
+                        opacity: 0.4
                     }, {
-                        duration: 1500,
-                        delay: 0,
-                        easing: "Linear",
-                        queue: false
-                    })
-                    .velocity({
-                        top: "100vh"
-                    }, {
-                        duration: 1500,
-                        delay: 1100,
-                        queue: false
+                        duration: fallDuration,
+                        easing: "linear",
+                        complete: function () {
+                            // Immediately loop this specific drop again once it finishes
+                            animateDrop($drop);
+                        }
                     });
-
-                $("#two").velocity({
-                    top: 0,
-                    opacity: 1,
-                    height: "3px",
-                }, {
-                    duration: 1,
-                    delay: 0
-                })
-                    .velocity({
-                        height: "50vh"
-                    }, {
-                        duration: 1500,
-                        delay: 0,
-                        easing: "Linear",
-                        queue: false
-                    })
-                    .velocity({
-                        top: "100vh"
-                    }, {
-                        duration: 1500,
-                        delay: 1100,
-                        queue: false
-                    });
-
             }
 
-            placeRandomLine();
-
-
-            const interval = setInterval(() => {
-                $.Velocity.RunSequence(placeRandomLine());
-            }, 3600);
-
-
-
+            // Kick off the independent loop for every drop element
+            $('.drop').each(function () {
+                animateDrop($(this));
+            });
         });
     </script>
 </body>
