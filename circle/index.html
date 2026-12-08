@@ -25,84 +25,19 @@
             position: relative;
             height: 100vh;
             background-color: rgb(28, 32, 32);
+            overflow: hidden;
         }
 
-        #one {
+        .ripple {
             width: 0px;
             height: 0px;
             background-color: transparent;
-            border: 1px solid lightgrey;
+            border: 1px solid rgba(211, 211, 211, 0.7);
             border-radius: 50%;
             position: absolute;
-            top: 50%;
-            left: 50%;
             transform: translate(-50%, -50%);
             opacity: 0;
-        }
-
-        #two {
-            width: 0px;
-            height: 0px;
-            background-color: transparent;
-            border: 1px solid lightgrey;
-            border-radius: 50%;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            opacity: 0;
-        }
-
-        #three {
-            width: 0px;
-            height: 0px;
-            background-color: transparent;
-            border: 1px solid lightgrey;
-            border-radius: 50%;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            opacity: 0;
-        }
-
-        #four {
-            width: 0px;
-            height: 0px;
-            background-color: transparent;
-            border: 1px solid lightgrey;
-            border-radius: 50%;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            opacity: 0;
-        }
-
-        #five {
-            width: 0px;
-            height: 0px;
-            background-color: transparent;
-            border: 1px solid lightgrey;
-            border-radius: 50%;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            opacity: 0;
-        }
-
-        #six {
-            width: 0px;
-            height: 0px;
-            background-color: transparent;
-            border: 1px solid lightgrey;
-            border-radius: 50%;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            opacity: 0;
+            pointer-events: none;
         }
     </style>
 
@@ -111,225 +46,91 @@
 
 <body>
     <div id="main">
-        <div id="one"></div>
-        <div id="two"></div>
-        <div id="three"></div>
-        <div id="four"></div>
-        <div id="five"></div>
-        <div id="six"></div>
+        <div id="one" class="ripple"></div>
+        <div id="two" class="ripple"></div>
+        <div id="three" class="ripple"></div>
+        <div id="four" class="ripple"></div>
+        <div id="five" class="ripple"></div>
+        <div id="six" class="ripple"></div>
     </div>
 
     <script>
         $(document).ready(function () {
+            const container = $('#main');
 
-            function placeRandomCircle() {
+            // Helper function to trigger a 3-ring splash at a random location
+            function triggerSplash($rings) {
+                const containerWidth = container.width();
+                const containerHeight = container.height();
 
-                var container = $('#main');
-                // Get the maximum possible top and left positions within the container
-                var containerWidth = container.width();
-                var containerHeight = container.height();
-                var circleDiameter = 200; // Must match the CSS width/height
+                // Pick random impact coordinates
+                const randomLeft = Math.floor(Math.random() * containerWidth);
+                const randomTop = Math.floor(Math.random() * containerHeight);
 
-                // Calculate random positions, ensuring the whole circle stays inside the container
-                // Math.random() generates a number between 0 and 1
-                var randomLeft = Math.floor(Math.random() * (containerWidth - circleDiameter));
-                var randomTop = Math.floor(Math.random() * (containerHeight - circleDiameter));
-                var randomLeft2 = Math.floor(Math.random() * (containerWidth - circleDiameter));
-                var randomTop2 = Math.floor(Math.random() * (containerHeight - circleDiameter));
-                console.log("fix the css");
-                $('#one').css({
-                    top: randomTop,
-                    left: randomLeft,
-                    opacity: 1,
-                    width: 0,
-                    height: 0
-                });
-                $('#two').css({
-                    top: randomTop,
-                    left: randomLeft,
-                    opacity: 1,
-                    width: 0,
-                    height: 0
-                });
-                $('#three').css({
-                    top: randomTop,
-                    left: randomLeft,
-                    opacity: 1,
-                    width: 0,
-                    height: 0
-                });
-                $('#four').css({
-                    top: randomTop2,
-                    left: randomLeft2,
-                    opacity: 1,
-                    width: 0,
-                    height: 0
-                });
-                $('#five').css({
-                    top: randomTop2,
-                    left: randomLeft2,
-                    opacity: 1,
-                    width: 0,
-                    height: 0
-                });
-                $('#six').css({
-                    top: randomTop2,
-                    left: randomLeft2,
-                    opacity: 1,
-                    width: 0,
-                    height: 0
-                });
+                //  Wide range of sizes tiny pebble up to heavy stone
+                const minSize = 90;
+                const maxSize = 850;
+                const maxDiameter = Math.floor(Math.random() * (maxSize - minSize + 1)) + minSize;
 
-                var randomDiameter = Math.floor(Math.random() * (700 - 300 + 1)) + 300;
-                var randomDiameter2 = Math.floor(Math.random() * (700 - 300 + 1)) + 300;
+                // Calculate a 0.0 to 1.0 "size ratio" so duration & border scale with the stone's size
+                const sizeRatio = (maxDiameter - minSize) / (maxSize - minSize);
 
+                // Bigger ripples take longer to travel across the pond 
+                const expandDuration = 2500 + (sizeRatio * 4000);
 
+                // Bigger splashes have a slightly thicker initial wave 
+                const baseBorderWidth = 1 + (sizeRatio * 1.5);
 
-                $("#one").velocity({
-                    width: randomDiameter,
-                    height: randomDiameter
-                }, {
-                    duration: 10000,
-                    easing: "easeOutQuad"
-                })
-                    .velocity({
+                $rings.each(function (index) {
+                    const $ring = $(this);
+
+                    // Scale ring spacing and size drop-off proportionally to the splash size
+                    const ringDelay = index * (350 + sizeRatio * 450);
+                    const ringDiameter = maxDiameter * (1 - index * 0.15);
+                    const startOpacity = (0.75 + sizeRatio * 0.2) - (index * 0.2);
+
+                    // Reset ring state with dynamic border thickness
+                    $ring.velocity("stop", true).css({
+                        top: randomTop + 'px',
+                        left: randomLeft + 'px',
+                        width: '0px',
+                        height: '0px',
+                        borderWidth: Math.max(1, baseBorderWidth - index * 0.4) + 'px',
                         opacity: 0
+                    });
+
+                    //  Appear
+                    $ring.velocity({
+                        opacity: startOpacity
                     }, {
-                        duration: 800, // Slow fade
-                        delay: 100 // Optional delay
+                        duration: 100,
+                        delay: ringDelay
                     })
-                    .velocity({
-                        width: 0,
-                        height: 0,
-                        opacity: 1
-                    }, {
-                        duration: 1, // Slow fade
-                        delay: 0 // Optional delay
-                    });
-                $("#two").velocity({
-                    width: randomDiameter,
-                    height: randomDiameter
-                }, {
-                    duration: 10000,
-                    easing: "easeOutQuad",
-                    delay: 1000
-                })
-                    .velocity({
-                        opacity: 0
-                    }, {
-                        duration: 800, // Slow fade
-                        delay: 100 // Optional delay
-                    }).velocity({
-                        width: 0,
-                        height: 0,
-                        opacity: 1
-                    }, {
-                        duration: 1, // Slow fade
-                        delay: 0 // Optional delay
-                    });
-
-                $("#three").velocity({
-                    width: randomDiameter,
-                    height: randomDiameter
-                }, {
-                    duration: 10000,
-                    easing: "easeOutQuad",
-                    delay: 3000
-                })
-                    .velocity({
-                        opacity: 0
-                    }, {
-                        duration: 800, // Slow fade
-                        delay: 100 // Optional delay
-                    }).velocity({
-                        width: 0,
-                        height: 0,
-                        opacity: 1
-                    }, {
-                        duration: 1, // Slow fade
-                        delay: 0 // Optional delay
-                    });
-
-
-                $("#four").velocity({
-                    width: randomDiameter2,
-                    height: randomDiameter2
-                }, {
-                    duration: 10000,
-                    easing: "easeOutQuad",
-                    delay: 1000
-                })
-                    .velocity({
-                        opacity: 0
-                    }, {
-                        duration: 800, // Slow fade
-                        delay: 100 // Optional delay
-                    }).velocity({
-                        width: 0,
-                        height: 0,
-                        opacity: 1
-                    }, {
-                        duration: 1, // Slow fade
-                        delay: 0 // Optional delay
-                    });
-                $("#five").velocity({
-                    width: randomDiameter2,
-                    height: randomDiameter2
-                }, {
-                    duration: 10000,
-                    easing: "easeOutQuad",
-                    delay: 2000
-                })
-                    .velocity({
-                        opacity: 0
-                    }, {
-                        duration: 800, // Slow fade
-                        delay: 100 // Optional delay
-                    }).velocity({
-                        width: 0,
-                        height: 0,
-                        opacity: 1
-                    }, {
-                        duration: 1, // Slow fade
-                        delay: 0 // Optional delay
-                    });
-
-                $("#six").velocity({
-                    width: randomDiameter2,
-                    height: randomDiameter2
-                }, {
-                    duration: 10000,
-                    easing: "easeOutQuad",
-                    delay: 4000
-                })
-                    .velocity({
-                        opacity: 0
-                    }, {
-                        duration: 800, // Slow fade
-                        delay: 100 // Optional delay
-                    }).velocity({
-                        width: 0,
-                        height: 0,
-                        opacity: 1
-                    }, {
-                        duration: 1, // Slow fade
-                        delay: 0 // Optional delay
-                    });
-
-
-
-
+                        //  Expand and fade simultaneously
+                        .velocity({
+                            width: ringDiameter + 'px',
+                            height: ringDiameter + 'px',
+                            opacity: 0
+                        }, {
+                            duration: expandDuration,
+                            easing: "easeOutQuad",
+                            complete: function () {
+                                if (index === $rings.length - 1) {
+                                    setTimeout(() => triggerSplash($rings), Math.random() * 1500);
+                                }
+                            }
+                        });
+                });
             }
 
-            placeRandomCircle();
 
+            //  Rings 1, 2, and 3
+            triggerSplash($('#one, #two, #three'));
 
-            const interval = setInterval(() => {
-                $.Velocity.RunSequence(placeRandomCircle());
-            }, 19000);
-
-
-
+            //  Rings 4, 5, and 6 (staggered so the two splashes alternate)
+            setTimeout(() => {
+                triggerSplash($('#four, #five, #six'));
+            }, 2200);
         });
     </script>
 </body>
