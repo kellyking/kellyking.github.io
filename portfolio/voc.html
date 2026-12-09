@@ -1,236 +1,220 @@
 <!doctype html>
 <html lang="en" data-bs-theme="auto">
-  <head><script src="../js/bootstrap.min.js"></script>
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="Kelly King">
-    <meta name="generator" content="Hugo 0.122.0">
-    <title>Kelly King - UX Researcher</title>
+<head>
+  <script src="../js/bootstrap.min.js"></script>
 
-    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/album/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <meta name="author" content="Kelly King">
+  <meta name="generator" content="Hugo 0.122.0">
+  <title>Kelly King - UX Researcher</title>
 
-    
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
-
-<link href="../css/bootstrap.min.css" rel="stylesheet">
-<link href="../headers/headers.css" rel="stylesheet">
-<link href="../css/extra.css" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Hurricane&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/album/">
 
 
-    <style>
-      .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
+
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../headers/headers.css" rel="stylesheet">
+  <link href="../css/extra.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Hurricane&display=swap"
+    rel="stylesheet">
+
+
+  <style>
+    .bd-placeholder-img {
+      font-size: 1.125rem;
+      text-anchor: middle;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+
+    @media (min-width: 768px) {
+      .bd-placeholder-img-lg {
+        font-size: 3.5rem;
       }
+    }
 
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
-        }
-      }
+    .b-example-divider {
+      width: 100%;
+      height: 3rem;
+      background-color: rgba(0, 0, 0, .1);
+      border: solid rgba(0, 0, 0, .15);
+      border-width: 1px 0;
+      box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
+    }
 
-      .b-example-divider {
-        width: 100%;
-        height: 3rem;
-        background-color: rgba(0, 0, 0, .1);
-        border: solid rgba(0, 0, 0, .15);
-        border-width: 1px 0;
-        box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
-      }
+    .b-example-vr {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 100vh;
+    }
 
-      .b-example-vr {
-        flex-shrink: 0;
-        width: 1.5rem;
-        height: 100vh;
-      }
+    .bi {
+      vertical-align: -.125em;
+      fill: currentColor;
+    }
 
-      .bi {
-        vertical-align: -.125em;
-        fill: currentColor;
-      }
+    .nav-scroller {
+      position: relative;
+      z-index: 2;
+      height: 2.75rem;
+      overflow-y: hidden;
+    }
 
-      .nav-scroller {
-        position: relative;
-        z-index: 2;
-        height: 2.75rem;
-        overflow-y: hidden;
-      }
+    .nav-scroller .nav {
+      display: flex;
+      flex-wrap: nowrap;
+      padding-bottom: 1rem;
+      margin-top: -1px;
+      overflow-x: auto;
+      text-align: center;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
 
-      .nav-scroller .nav {
-        display: flex;
-        flex-wrap: nowrap;
-        padding-bottom: 1rem;
-        margin-top: -1px;
-        overflow-x: auto;
-        text-align: center;
-        white-space: nowrap;
-        -webkit-overflow-scrolling: touch;
-      }
+    .btn-bd-primary {
+      --bd-violet-bg: #712cf9;
+      --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
 
-      .btn-bd-primary {
-        --bd-violet-bg: #712cf9;
-        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+      --bs-btn-font-weight: 600;
+      --bs-btn-color: var(--bs-white);
+      --bs-btn-bg: var(--bd-violet-bg);
+      --bs-btn-border-color: var(--bd-violet-bg);
+      --bs-btn-hover-color: var(--bs-white);
+      --bs-btn-hover-bg: #6528e0;
+      --bs-btn-hover-border-color: #6528e0;
+      --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+      --bs-btn-active-color: var(--bs-btn-hover-color);
+      --bs-btn-active-bg: #5a23c8;
+      --bs-btn-active-border-color: #5a23c8;
+    }
 
-        --bs-btn-font-weight: 600;
-        --bs-btn-color: var(--bs-white);
-        --bs-btn-bg: var(--bd-violet-bg);
-        --bs-btn-border-color: var(--bd-violet-bg);
-        --bs-btn-hover-color: var(--bs-white);
-        --bs-btn-hover-bg: #6528e0;
-        --bs-btn-hover-border-color: #6528e0;
-        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
-        --bs-btn-active-color: var(--bs-btn-hover-color);
-        --bs-btn-active-bg: #5a23c8;
-        --bs-btn-active-border-color: #5a23c8;
-      }
+    .bd-mode-toggle {
+      z-index: 1500;
+    }
 
-      .bd-mode-toggle {
-        z-index: 1500;
-      }
-
-      .bd-mode-toggle .dropdown-menu .active .bi {
-        display: block !important;
-      }
-
-    </style>
-
-    
-  </head>
-  <body>
-    <header class="p-3 text-bg-dark">
-      <div class="container">
-        <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
-          <p class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none title-name">
-            Kelly King
-          </p>
-  
-          <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
-            <li><a href="index.html" class="nav-link px-2 text-white text-underline">Work</a></li>
-            <li><a href="about.html" class="nav-link px-2 text-white">About</a></li>
+    .bd-mode-toggle .dropdown-menu .active .bi {
+      display: block !important;
+    }
+  </style>
 
 
-          </ul>
-  
-          
-  
-          
+</head>
+
+<body>
+  <header class="p-3 text-bg-dark">
+    <section class="text-left container">
+      <div class="row py-lg-5">
+        <div class="col-lg-6 col-md-8 mx-auto">
+          <h1 class="title-name">Kelly King - Lead UX Researcher</h1>
         </div>
       </div>
-    </header>
+    </section>
+  </header>
 
 
 
 
-   
-
-   
 
 
 
-<main>
 
-  <section class="py-5 container cases">
-    <div class="row py-lg-5">
-      <div class="col-lg-6 col-md-8 mx-auto">
-       <h1>Voice of Customer Program Development (Ecommerce)</h1>
-       <ul>
-        <li>Role: Lead UX Researcher
-          <li>Scope: Customer feedback strategy, platform integration, and journey-wide insight collection</li>
-          <li>Methods: Vendor evaluation, stakeholder interviews, program design, survey design</li>
-          <li>Impact: Established a scalable VOC framework to continuously inform customer experience improvements
-          </li>
-       </ul>
-       <h2>Context</h2>
-       <p>To better understand our customers' experiences across the ecommerce journey, I led the development and implementation of a Voice of Customer (VOC) program. The goal was to gather actionable feedback at key touchpoints, ensure insights could inform product and marketing decisions, and create a repeatable framework for ongoing improvement.
-       </p>
-       <p>This effort required aligning multiple stakeholders, integrating a new vendor into our tech stack, and designing a sustainable feedback strategy.</p>
-      
-      <h2>Problem Identification</h2>
-      <p>While our site collected some customer behavior data, we lacked structured mechanisms to capture qualitative feedback directly from users at critical points in the shopping journey. This limited our ability to:
-      </p>
-      <ul>
-        <li>Identify friction points and delight moments</li>
-          <li>Prioritize enhancements based on customer needs</li>
-          <li>Measure experience improvements over time
-          </li>
-      </ul>
-     
 
-      <h2>Research & Vendor Evaluation</h2>
-      <p>I conducted a structured research and evaluation process to select a VOC platform:</p>
-      <ul>
-        <li>Compiled a list of four potential vendors from colleague recommendations, analytics partners, and top search results</li>
-          <li>Conducted vendor interviews and reviewed platform capabilities against functional requirements</li>
-            <li>Developed two proof-of-concepts (POCs) and beta-tested them internally</li>
-              <li>Evaluated each vendor on scalability, flexibility, and ability to integrate with our ecommerce tech stack
-          </li>
-      </ul>
-      <p>Concurrently, I researched VOC best practices and developed a comprehensive proposal for leadership, including:
-      </p>
-      <ul>
-        <li>Goals for 6-month and 1-year feedback initiatives</li>
-          <li>Survey design and deployment plan</li>
-          <li> Framework for gathering input from cross-functional teams (Product, Marketing, CX)
-          </li>
-      </ul>
-      <p>The proposal, including a concise slide deck, received full leadership approval for implementation.</p>
-      <figure>
-        <img src="../img/VOC-slide.jpg" alt="title slide of presentation">
-        <figcaption>Goal slide of presentation.</figcaption>
-      </figure>
-      <h2>Solution & Implementation</h2>
-     <p>We implemented the chosen VOC platform and launched initial tests in our production environment:
-    </p>
-    <ul>
-      <li>Persistent feedback button: Collects general customer experience feedback across the site</li>
-      <li>Targeted pop-up survey: Focused on bridal customers selecting their ring setting, capturing context-specific insights
-</li>
-    </ul>
-    <p>The framework allows us to continuously iterate on survey design, collect actionable feedback, and feed insights back to Product and UX teams for experience improvements.
-    </p>
-    <h2>Results & Impact</h2>
-    <ul>
-      <li>Successfully integrated a scalable VOC platform into the ecommerce tech stack</li>
-        <li>Established a repeatable, cross-functional feedback process for ongoing customer experience improvements</li>
-          <li>Laid the groundwork for data-driven prioritization of site enhancements and roadmap decisions
-        </li>
-    </ul>
-    <p>This is an ongoing program; future iterations will leverage VOC data to inform journey optimizations, UX improvements, and product strategy.</p>
 
-    <h2>Lead Researcher Contribution</h2>
-    <ul>
-     <li>Defined VOC strategy and KPIs to capture actionable customer insights</li>
-       <li>Evaluated vendors and led proof-of-concept testing</li>
-         <li>Aligned leadership and cross-functional teams around a scalable feedback framework</li>
-           <li>Designed surveys and feedback collection mechanisms grounded in UX research best practices </li>
-           <li>Established an iterative process for continuous improvement across the customer journey</li>
-    </ul>
+  <main>
+
+    <section class="py-5 container cases">
+      <div class="row py-lg-5">
+        <div class="col-lg-6 col-md-8 mx-auto">
+          <h1>Voice of Customer Program Development (Ecommerce)</h1>
+          <ul>
+            <li>Role: Lead UX Researcher
+            <li>Scope: VOC strategy, vendor evaluation, platform integration, survey design, and AI-assisted synthesis
+            </li>
+            <li>Impact: Built a scalable, AI-accelerated feedback system that continuously informs ecommerce product and
+              UX decisions
+            </li>
+          </ul>
+          <h2>Context & Problem</h2>
+          <p>While our ecommerce site tracked behavioral analytics, we lacked a structured way to capture qualitative
+            customer feedback at critical moments in the shopping journey. Without direct shopper context, Product, UX,
+            and Marketing teams struggled to pinpoint friction, validate enhancements, and measure experience
+            improvements over time.
+          </p>
+          <p>I led the end-to-end initiative to select a VOC platform, align stakeholders, and build a repeatable
+            listening and analysis program.</p>
+
+          <h2>Research & Vendor Evaluation</h2>
+          <p>To find a platform that fit our technical and research needs, I ran a structured evaluation:</p>
+          <ul>
+            <li>Shortlisted & Vetted: Narrowed four vendors down to two based on functional, UX, and AI-analysis
+              requirements.</li>
+            <li>Beta Tested: Built two proof-of-concepts (POCs) and tested them internally for scalability,
+              customization, and tech stack integration.</li>
+            <li>Secured Buy-In: Delivered an executive proposal outlining 6-month and 1-year milestones, a survey
+              deployment roadmap, and a governance model across Product, Marketing, and CX, earning full leadership
+              approval.
+            </li>
+          </ul>
+
+
+          <figure>
+            <img src="../img/VOC-slide.jpg" alt="title slide of presentation">
+            <figcaption>Goal slide of presentation.</figcaption>
+          </figure>
+          <h2>Solution & Implementation</h2>
+          <p>We integrated the selected platform into production and launched an iterative listening framework:
+          </p>
+          <ul>
+            <li>Always-On Site Feedback: Added a persistent feedback button to capture general experience issues across
+              the site.</li>
+            <li>Targeted Journey Surveys: Deployed context-specific pop-up surveys, starting with bridal shoppers
+              selecting a ring setting.
+            </li>
+            <li>AI-Assisted Insight Analysis: Built AI workflows to categorize open-ended responses, detect emerging
+              themes, and rapidly synthesize high-volume feedback without manual bottlenecks.
+            </li>
+          </ul>
+
+          <h2>Results & Role Highlights</h2>
+          <ul>
+            <li>End-to-End Ownership: Defined the program strategy, KPIs, and survey architecture from initial vendor
+              selection through production launch.</li>
+            <li>Faster Time-to-Insight: Paired scalable journey surveys with AI-assisted evaluation to turn raw customer
+              comments into actionable takeaways quickly.
+            </li>
+            <li>Cross-Functional Impact: Established a repeatable feedback loop that guides roadmap prioritization, UX
+              optimizations, and marketing strategy.
+            </li>
+          </ul>
+          <p>This is an ongoing program; future iterations will leverage VOC data to inform journey optimizations, UX
+            improvements, and product strategy.</p>
+
+        </div>
       </div>
+    </section>
+
+
+  </main>
+
+  <footer class="text-body-secondary py-5">
+    <div class="container">
+      <p class="float-end mb-1">
+        <a href="#">Back to top</a>
+      </p>
+      <p class="mb-1">&copy; Kelly King</p>
+
     </div>
-  </section>
+  </footer>
+  <script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
 
+</body>
 
-</main>
-
-<footer class="text-body-secondary py-5">
-  <div class="container">
-    <p class="float-end mb-1">
-      <a href="#">Back to top</a>
-    </p>
-    <p class="mb-1">&copy; Kelly King</p>
-    
-  </div>
-</footer>
-<script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
-
-    </body>
 </html>

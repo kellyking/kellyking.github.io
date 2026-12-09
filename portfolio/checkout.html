@@ -1,230 +1,231 @@
 <!doctype html>
 <html lang="en" data-bs-theme="auto">
-  <head><script src="../js/bootstrap.min.js"></script>
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="Kelly King">
-    <meta name="generator" content="Hugo 0.122.0">
-    <title>Kelly King - UX Researcher</title>
+<head>
+  <script src="../js/bootstrap.min.js"></script>
 
-    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/album/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <meta name="author" content="Kelly King">
+  <meta name="generator" content="Hugo 0.122.0">
+  <title>Kelly King - UX Researcher</title>
 
-    
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
-
-<link href="../css/bootstrap.min.css" rel="stylesheet">
-<link href="../headers/headers.css" rel="stylesheet">
-<link href="../css/extra.css" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Hurricane&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/album/">
 
 
-    <style>
-      .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
+
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../headers/headers.css" rel="stylesheet">
+  <link href="../css/extra.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Hurricane&display=swap"
+    rel="stylesheet">
+
+
+  <style>
+    .bd-placeholder-img {
+      font-size: 1.125rem;
+      text-anchor: middle;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+
+    @media (min-width: 768px) {
+      .bd-placeholder-img-lg {
+        font-size: 3.5rem;
       }
+    }
 
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
-        }
-      }
+    .b-example-divider {
+      width: 100%;
+      height: 3rem;
+      background-color: rgba(0, 0, 0, .1);
+      border: solid rgba(0, 0, 0, .15);
+      border-width: 1px 0;
+      box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
+    }
 
-      .b-example-divider {
-        width: 100%;
-        height: 3rem;
-        background-color: rgba(0, 0, 0, .1);
-        border: solid rgba(0, 0, 0, .15);
-        border-width: 1px 0;
-        box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
-      }
+    .b-example-vr {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 100vh;
+    }
 
-      .b-example-vr {
-        flex-shrink: 0;
-        width: 1.5rem;
-        height: 100vh;
-      }
+    .bi {
+      vertical-align: -.125em;
+      fill: currentColor;
+    }
 
-      .bi {
-        vertical-align: -.125em;
-        fill: currentColor;
-      }
+    .nav-scroller {
+      position: relative;
+      z-index: 2;
+      height: 2.75rem;
+      overflow-y: hidden;
+    }
 
-      .nav-scroller {
-        position: relative;
-        z-index: 2;
-        height: 2.75rem;
-        overflow-y: hidden;
-      }
+    .nav-scroller .nav {
+      display: flex;
+      flex-wrap: nowrap;
+      padding-bottom: 1rem;
+      margin-top: -1px;
+      overflow-x: auto;
+      text-align: center;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
 
-      .nav-scroller .nav {
-        display: flex;
-        flex-wrap: nowrap;
-        padding-bottom: 1rem;
-        margin-top: -1px;
-        overflow-x: auto;
-        text-align: center;
-        white-space: nowrap;
-        -webkit-overflow-scrolling: touch;
-      }
+    .btn-bd-primary {
+      --bd-violet-bg: #712cf9;
+      --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
 
-      .btn-bd-primary {
-        --bd-violet-bg: #712cf9;
-        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+      --bs-btn-font-weight: 600;
+      --bs-btn-color: var(--bs-white);
+      --bs-btn-bg: var(--bd-violet-bg);
+      --bs-btn-border-color: var(--bd-violet-bg);
+      --bs-btn-hover-color: var(--bs-white);
+      --bs-btn-hover-bg: #6528e0;
+      --bs-btn-hover-border-color: #6528e0;
+      --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+      --bs-btn-active-color: var(--bs-btn-hover-color);
+      --bs-btn-active-bg: #5a23c8;
+      --bs-btn-active-border-color: #5a23c8;
+    }
 
-        --bs-btn-font-weight: 600;
-        --bs-btn-color: var(--bs-white);
-        --bs-btn-bg: var(--bd-violet-bg);
-        --bs-btn-border-color: var(--bd-violet-bg);
-        --bs-btn-hover-color: var(--bs-white);
-        --bs-btn-hover-bg: #6528e0;
-        --bs-btn-hover-border-color: #6528e0;
-        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
-        --bs-btn-active-color: var(--bs-btn-hover-color);
-        --bs-btn-active-bg: #5a23c8;
-        --bs-btn-active-border-color: #5a23c8;
-      }
+    .bd-mode-toggle {
+      z-index: 1500;
+    }
 
-      .bd-mode-toggle {
-        z-index: 1500;
-      }
-
-      .bd-mode-toggle .dropdown-menu .active .bi {
-        display: block !important;
-      }
-
-    </style>
-
-    
-  </head>
-  <body>
-    <header class="p-3 text-bg-dark">
-      <div class="container">
-        <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
-          <p class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none title-name">
-            Kelly King
-          </p>
-  
-          <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
-            <li><a href="index.html" class="nav-link px-2 text-white text-underline">Work</a></li>
-            <li><a href="about.html" class="nav-link px-2 text-white">About</a></li>
+    .bd-mode-toggle .dropdown-menu .active .bi {
+      display: block !important;
+    }
+  </style>
 
 
-          </ul>
-  
-          
-  
-          
+</head>
+
+<body>
+  <header class="p-3 text-bg-dark">
+    <section class="text-left container">
+      <div class="row py-lg-5">
+        <div class="col-lg-6 col-md-8 mx-auto">
+          <h1 class="title-name">Kelly King - Lead UX Researcher</h1>
         </div>
       </div>
-    </header>
+    </section>
+  </header>
 
 
 
 
-   
-
-   
 
 
 
-<main>
 
-  <section class="py-5 container cases">
-    <div class="row py-lg-5">
-      <div class="col-lg-6 col-md-8 mx-auto">
-       <h1>Checkout Redesign & Optimization (Ecommerce)</h1>
-       <ul>
-        <li>Role: Lead UX Researcher</li>
-          <li>Scope: End-to-end checkout experience</li>
-          <li>Methods: Quantitative & qualitative analysis, remote usability testing, competitive benchmarking, A/B testing</li>
-          <li>Impact: Achieved steady double-digit increase in checkout completion rates
-          </li>
-       </ul>
-       <h2>Context</h2>
-       <p>The checkout process is a critical conversion point for ecommerce. Early data indicated friction in our one-page checkout, contributing to lower-than-expected completion rates. I led a year-long research and redesign initiative to optimize the checkout flow, improve usability, and increase conversion.
-       </p>
-       <p>This project required coordination across multiple teams: ecommerce, design, development, and QA, ensuring research insights were implemented effectively in production.</p>
-      
-      <h2>Problem Identification</h2>
-      <p>Initial analysis revealed key issues in the existing checkout:
-       </p>
-       <ul>
-        <li>Low completion rates and high exit rates</li>
-          <li>Inefficient form design and unclear user flows</li>
+  <main>
+
+    <section class="py-5 container cases">
+      <div class="row py-lg-5">
+        <div class="col-lg-6 col-md-8 mx-auto">
+          <h1>Checkout Redesign & Optimization (Ecommerce)</h1>
+          <ul>
+            <li>Role: Lead UX Researcher</li>
+            <li>Scope: End-to-end checkout experience</li>
+            <li>Methods: Quantitative & qualitative analysis, remote usability testing, competitive benchmarking, A/B
+              testing</li>
+            <li>Impact: Achieved steady double-digit increase in checkout completion rates
+            </li>
+          </ul>
+          <h2>Context</h2>
+          <p>The checkout process is a critical conversion point for ecommerce. Early data indicated friction in our
+            one-page checkout, contributing to lower-than-expected completion rates. I led a year-long research and
+            redesign initiative to optimize the checkout flow, improve usability, and increase conversion.
+          </p>
+          <p>This project required coordination across multiple teams: ecommerce, design, development, and QA, ensuring
+            research insights were implemented effectively in production.</p>
+
+          <h2>Problem Identification</h2>
+          <p>Initial analysis revealed key issues in the existing checkout:
+          </p>
+          <ul>
+            <li>Low completion rates and high exit rates</li>
+            <li>Inefficient form design and unclear user flows</li>
             <li>Friction points identified via click maps and session data
-          </li>
-       </ul>
-       <p>Benchmarking against best practices from the Baymard Institute confirmed that a stepped checkout flow would reduce cognitive load and improve task completion compared to the existing single-page layout.</p>
-       <h2>Research & Insights</h2>
-       <p>I designed a multi-method research plan to guide the redesign:</p>
-       <ul>
-        <li>Quantitative analysis: GA4 data, click maps, form analytics, and funnel completion rates</li>
-          <li>Qualitative insights: Remote usability tests of interactive prototypes</li>
-          <li>Competitive and best-practice research: Evaluated top ecommerce sites and industry guidelines to inform layout and flow improvements
-          </li>
-       </ul>
-       <p>Key insight: while simplifying headers and footers is generally recommended, AB testing revealed that this change negatively impacted completion rates, leading us to remove it from the final design.</p>
-       <h2>Solution & Iteration</h2>
-       <ul>
-        <li>Developed wireframes and user flows based on research insights</li>
-        <li>Created interactive HTML/CSS/jQuery prototypes for remote testing</li>
-        <li>Collaborated across design, development, and QA teams, iterating on flows based on user feedback</li>
-        <li>Presented a 4-slide proposal to ecommerce and design leadership to gain approval for development</li>
-        <li>Delivered a Creative Brief including wireframes, flows, and development notes to ensure design intent was implemented accurately</li>
-       </ul>
-       <figure>
-        <img src="../img/checkout-flow.jpg" alt="slide from presentation">
-        <figcaption>Slide from presentation showing existing user flow.</figcaption>
-      </figure>
-      <figure>
-        <img src="../img/checkout-steps.jpg" alt="slide from presentation">
-        <figcaption>Slide from presentation showing proposed changes.</figcaption>
-      </figure>
-      <h2>Results & Impact</h2>
-       <p>Post-launch metrics show significant improvements:
-      </p>
-      <ul>
-        <li>Double-digit increase in checkout completion rates</li>
-          <li>Reduced exit rates across multiple checkout steps</li>
+            </li>
+          </ul>
+          <p>Benchmarking against best practices from the Baymard Institute confirmed that a stepped checkout flow would
+            reduce cognitive load and improve task completion compared to the existing single-page layout.</p>
+          <h2>Research & Insights</h2>
+          <p>I designed a multi-method research plan to guide the redesign:</p>
+          <ul>
+            <li>Quantitative analysis: GA4 data, click maps, form analytics, and funnel completion rates</li>
+            <li>Qualitative insights: Remote usability tests of interactive prototypes</li>
+            <li>Competitive and best-practice research: Evaluated top ecommerce sites and industry guidelines to inform
+              layout and flow improvements
+            </li>
+          </ul>
+          <p>Key insight: while simplifying headers and footers is generally recommended, AB testing revealed that this
+            change negatively impacted completion rates, leading us to remove it from the final design.</p>
+          <h2>Solution & Iteration</h2>
+          <ul>
+            <li>Developed wireframes and user flows based on research insights</li>
+            <li>Created interactive HTML/CSS/jQuery prototypes for remote testing</li>
+            <li>Collaborated across design, development, and QA teams, iterating on flows based on user feedback</li>
+            <li>Presented a 4-slide proposal to ecommerce and design leadership to gain approval for development</li>
+            <li>Delivered a Creative Brief including wireframes, flows, and development notes to ensure design intent
+              was implemented accurately</li>
+          </ul>
+          <figure>
+            <img src="../img/checkout-flow.jpg" alt="slide from presentation">
+            <figcaption>Slide from presentation showing existing user flow.</figcaption>
+          </figure>
+          <figure>
+            <img src="../img/checkout-steps.jpg" alt="slide from presentation">
+            <figcaption>Slide from presentation showing proposed changes.</figcaption>
+          </figure>
+          <h2>Results & Impact</h2>
+          <p>Post-launch metrics show significant improvements:
+          </p>
+          <ul>
+            <li>Double-digit increase in checkout completion rates</li>
+            <li>Reduced exit rates across multiple checkout steps</li>
             <li>Streamlined multi-step checkout flow that aligns with user expectations and industry best practices
-          </li>
-      </ul>
-      <p>The redesign demonstrates how research-driven design and iterative validation can directly influence conversion metrics and overall ecommerce performance.</p>
-      <h2>Lead Researcher Contribution</h2>
-      <ul>
-       <li>Designed and executed a year-long research plan combining quantitative, qualitative, and competitive insights</li>
-         <li>Led cross-functional collaboration across ecommerce, design, development, and QA</li>
-           <li>Conducted usability testing and A/B experiments to validate design decisions</li>
-             <li>Synthesized research into wireframes, prototypes, and creative briefs to guide development </li>
-             <li>Tracked post-launch metrics to measure impact and validate success</li>
-      </ul>
+            </li>
+          </ul>
+          <p>The redesign demonstrates how research-driven design and iterative validation can directly influence
+            conversion metrics and overall ecommerce performance.</p>
+          <h2>Lead Researcher Contribution</h2>
+          <ul>
+            <li>Designed and executed a year-long research plan combining quantitative, qualitative, and competitive
+              insights</li>
+            <li>Led cross-functional collaboration across ecommerce, design, development, and QA</li>
+            <li>Conducted usability testing and A/B experiments to validate design decisions</li>
+            <li>Synthesized research into wireframes, prototypes, and creative briefs to guide development </li>
+            <li>Tracked post-launch metrics to measure impact and validate success</li>
+          </ul>
 
+        </div>
       </div>
+    </section>
+
+
+  </main>
+
+  <footer class="text-body-secondary py-5">
+    <div class="container">
+      <p class="float-end mb-1">
+        <a href="#">Back to top</a>
+      </p>
+      <p class="mb-1">&copy; Kelly King</p>
+
     </div>
-  </section>
+  </footer>
+  <script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
 
+</body>
 
-</main>
-
-<footer class="text-body-secondary py-5">
-  <div class="container">
-    <p class="float-end mb-1">
-      <a href="#">Back to top</a>
-    </p>
-    <p class="mb-1">&copy; Kelly King</p>
-    
-  </div>
-</footer>
-<script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
-
-    </body>
 </html>

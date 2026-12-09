@@ -1,239 +1,251 @@
 <!doctype html>
 <html lang="en" data-bs-theme="auto">
-  <head><script src="../js/bootstrap.min.js"></script>
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="Kelly King">
-    <meta name="generator" content="Hugo 0.122.0">
-    <title>Kelly King - UX Researcher</title>
+<head>
+  <script src="../js/bootstrap.min.js"></script>
 
-    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/album/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <meta name="author" content="Kelly King">
+  <meta name="generator" content="Hugo 0.122.0">
+  <title>Kelly King - UX Researcher</title>
 
-    
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
-
-<link href="../css/bootstrap.min.css" rel="stylesheet">
-<link href="../headers/headers.css" rel="stylesheet">
-<link href="../css/extra.css" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Hurricane&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/album/">
 
 
-    <style>
-      .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
+
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../headers/headers.css" rel="stylesheet">
+  <link href="../css/extra.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Hurricane&display=swap"
+    rel="stylesheet">
+
+
+  <style>
+    .bd-placeholder-img {
+      font-size: 1.125rem;
+      text-anchor: middle;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+
+    @media (min-width: 768px) {
+      .bd-placeholder-img-lg {
+        font-size: 3.5rem;
       }
+    }
 
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
-        }
-      }
+    .b-example-divider {
+      width: 100%;
+      height: 3rem;
+      background-color: rgba(0, 0, 0, .1);
+      border: solid rgba(0, 0, 0, .15);
+      border-width: 1px 0;
+      box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
+    }
 
-      .b-example-divider {
-        width: 100%;
-        height: 3rem;
-        background-color: rgba(0, 0, 0, .1);
-        border: solid rgba(0, 0, 0, .15);
-        border-width: 1px 0;
-        box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
-      }
+    .b-example-vr {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 100vh;
+    }
 
-      .b-example-vr {
-        flex-shrink: 0;
-        width: 1.5rem;
-        height: 100vh;
-      }
+    .bi {
+      vertical-align: -.125em;
+      fill: currentColor;
+    }
 
-      .bi {
-        vertical-align: -.125em;
-        fill: currentColor;
-      }
+    .nav-scroller {
+      position: relative;
+      z-index: 2;
+      height: 2.75rem;
+      overflow-y: hidden;
+    }
 
-      .nav-scroller {
-        position: relative;
-        z-index: 2;
-        height: 2.75rem;
-        overflow-y: hidden;
-      }
+    .nav-scroller .nav {
+      display: flex;
+      flex-wrap: nowrap;
+      padding-bottom: 1rem;
+      margin-top: -1px;
+      overflow-x: auto;
+      text-align: center;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
 
-      .nav-scroller .nav {
-        display: flex;
-        flex-wrap: nowrap;
-        padding-bottom: 1rem;
-        margin-top: -1px;
-        overflow-x: auto;
-        text-align: center;
-        white-space: nowrap;
-        -webkit-overflow-scrolling: touch;
-      }
+    .btn-bd-primary {
+      --bd-violet-bg: #712cf9;
+      --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
 
-      .btn-bd-primary {
-        --bd-violet-bg: #712cf9;
-        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+      --bs-btn-font-weight: 600;
+      --bs-btn-color: var(--bs-white);
+      --bs-btn-bg: var(--bd-violet-bg);
+      --bs-btn-border-color: var(--bd-violet-bg);
+      --bs-btn-hover-color: var(--bs-white);
+      --bs-btn-hover-bg: #6528e0;
+      --bs-btn-hover-border-color: #6528e0;
+      --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+      --bs-btn-active-color: var(--bs-btn-hover-color);
+      --bs-btn-active-bg: #5a23c8;
+      --bs-btn-active-border-color: #5a23c8;
+    }
 
-        --bs-btn-font-weight: 600;
-        --bs-btn-color: var(--bs-white);
-        --bs-btn-bg: var(--bd-violet-bg);
-        --bs-btn-border-color: var(--bd-violet-bg);
-        --bs-btn-hover-color: var(--bs-white);
-        --bs-btn-hover-bg: #6528e0;
-        --bs-btn-hover-border-color: #6528e0;
-        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
-        --bs-btn-active-color: var(--bs-btn-hover-color);
-        --bs-btn-active-bg: #5a23c8;
-        --bs-btn-active-border-color: #5a23c8;
-      }
+    .bd-mode-toggle {
+      z-index: 1500;
+    }
 
-      .bd-mode-toggle {
-        z-index: 1500;
-      }
-
-      .bd-mode-toggle .dropdown-menu .active .bi {
-        display: block !important;
-      }
-
-    </style>
-
-    
-  </head>
-  <body>
-    <header class="p-3 text-bg-dark">
-      <div class="container">
-        <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
-          <p class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none title-name">
-            Kelly King
-          </p>
-  
-          <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
-            <li><a href="index.html" class="nav-link px-2 text-white text-underline">Work</a></li>
-            <li><a href="about.html" class="nav-link px-2 text-white">About</a></li>
+    .bd-mode-toggle .dropdown-menu .active .bi {
+      display: block !important;
+    }
+  </style>
 
 
-          </ul>
-  
-          
-  
-          
+</head>
+
+<body>
+  <header class="p-3 text-bg-dark">
+    <section class="text-left container">
+      <div class="row py-lg-5">
+        <div class="col-lg-6 col-md-8 mx-auto">
+          <h1 class="title-name">Kelly King - Lead UX Researcher</h1>
         </div>
       </div>
-    </header>
+    </section>
+  </header>
 
 
 
 
-   
-
-   
 
 
 
-<main>
 
-  <section class="py-5 container cases">
-    <div class="row py-lg-5">
-      <div class="col-lg-6 col-md-8 mx-auto">
-       <h1>Information Architecture Redesign (Ecommerce Navigation)</h1>
-       <ul>
-        <li>Role: Lead UX Researcher</li>
-        <li>Scope: Ecommerce information architecture and primary navigation</li>
-          <li>Methods: Quantitative analysis, card sorting, usability testing</li>
-          <li>Impact: Increased navigation engagement, revenue lift, and improved UX scores</li>
-       </ul>
-       <h2>Context</h2>
-       <p>Customers were struggling to find products through the primary navigation on the ecommerce site, defaulting instead to search as their main discovery method. While search provided access to products, it forced users into large result sets that required additional filtering, creating unnecessary friction early in the shopping journey.
-       </p>
-       <p>I led a research-driven effort to evaluate how customers were using (and not using) the navigation and to redesign the information architecture to better align with customer mental models and shopping behaviors.</p>
-      <h2>Problem Definition</h2>
-      <p>
-        Behavioral analytics revealed a critical usability failure:
-      </p>
-      <ul>
-        <li>Homepage click-map data showed 0% interaction with the main navigation across ~10,000 users</li>
-        <li> Customers overwhelmingly relied on search to locate products and information</li>
-          <li>The navigation contained 11 highly specific, ambiguous labels, making it difficult to scan or understand
-          </li>
-      </ul>
-      <p>Hypothesis: The navigation structure and labeling did not reflect how customers conceptualized the catalog, leading to avoidance and overreliance on search.
-      </p>
 
-      <figure>
-        <img src="../img/homepage-nav-desktop.png" alt="heatmap of the main navigation showing zero clicks on desktop">
-        <figcaption>Screenshot of the click map of the top navigation of the website.</figcaption>
-      </figure>
-     
-      <h2>Research & Insights</h2>
-      <p>I combined quantitative and qualitative methods to understand customer intent and mental models:</p>
-      <ul>
-        <li>Search log analysis: The majority of searches fell into three categories:
-            <ul><li>Author name</li><li>Topic of interest</li><li>Product title</li></ul></li>
-          <li>Gap analysis: These high-intent categories were not clearly represented in the existing navigation</li>
-          <li>Card sorting: Validated how customers grouped content and expected to find products</li>
-          <li>Usability testing: Identified confusion around labels and depth of navigation
-          </li>
-      </ul>
-      <p>These insights indicated that customers were not failing to explore, they were failing to recognize the navigation as useful.</p>
-      <figure>
-        <img src="../img/search-terms-Q1-2019.png" alt="customer search terms">
-        <figcaption>Pie chart showing customer search terms percentages.</figcaption>
-      </figure>
-      <h2>Design & Collaboration</h2>
-      <p>Partnering closely with Digital Design and Product Management, I translated research findings into a new navigation model that prioritized customer language and discovery patterns.</p>
-        <ul>
-          <li>Designed a revised IA (information architecture) focused on top search intents and clearer category groupings</li>
-          <li>Iterated through multiple rounds of wireframes and interaction models</li>
-            <li>Facilitated two rounds of in-person paper prototype testing to validate comprehension and findability</li>
+
+  <main>
+
+    <section class="py-5 container cases">
+      <div class="row py-lg-5">
+        <div class="col-lg-6 col-md-8 mx-auto">
+          <h1>Information Architecture Redesign (Ecommerce Navigation)</h1>
+          <ul>
+            <li>Role: Lead UX Researcher</li>
+            <li>Scope: Ecommerce information architecture and primary navigation</li>
+            <li>Methods: Quantitative analysis, card sorting, usability testing</li>
+            <li>Impact: Increased navigation engagement, revenue lift, and improved UX scores</li>
+          </ul>
+          <h2>Context</h2>
+          <p>Customers were struggling to find products through the primary navigation on the ecommerce site, defaulting
+            instead to search as their main discovery method. While search provided access to products, it forced users
+            into large result sets that required additional filtering, creating unnecessary friction early in the
+            shopping journey.
+          </p>
+          <p>I led a research-driven effort to evaluate how customers were using (and not using) the navigation and to
+            redesign the information architecture to better align with customer mental models and shopping behaviors.
+          </p>
+          <h2>Problem Definition</h2>
+          <p>
+            Behavioral analytics revealed a critical usability failure:
+          </p>
+          <ul>
+            <li>Homepage click-map data showed 0% interaction with the main navigation across ~10,000 users</li>
+            <li> Customers overwhelmingly relied on search to locate products and information</li>
+            <li>The navigation contained 11 highly specific, ambiguous labels, making it difficult to scan or understand
+            </li>
+          </ul>
+          <p>Hypothesis: The navigation structure and labeling did not reflect how customers conceptualized the catalog,
+            leading to avoidance and overreliance on search.
+          </p>
+
+          <figure>
+            <img src="../img/homepage-nav-desktop.png"
+              alt="heatmap of the main navigation showing zero clicks on desktop">
+            <figcaption>Screenshot of the click map of the top navigation of the website.</figcaption>
+          </figure>
+
+          <h2>Research & Insights</h2>
+          <p>I combined quantitative and qualitative methods to understand customer intent and mental models:</p>
+          <ul>
+            <li>Search log analysis: The majority of searches fell into three categories:
+              <ul>
+                <li>Author name</li>
+                <li>Topic of interest</li>
+                <li>Product title</li>
+              </ul>
+            </li>
+            <li>Gap analysis: These high-intent categories were not clearly represented in the existing navigation</li>
+            <li>Card sorting: Validated how customers grouped content and expected to find products</li>
+            <li>Usability testing: Identified confusion around labels and depth of navigation
+            </li>
+          </ul>
+          <p>These insights indicated that customers were not failing to explore, they were failing to recognize the
+            navigation as useful.</p>
+          <figure>
+            <img src="../img/search-terms-Q1-2019.png" alt="customer search terms">
+            <figcaption>Pie chart showing customer search terms percentages.</figcaption>
+          </figure>
+          <h2>Design & Collaboration</h2>
+          <p>Partnering closely with Digital Design and Product Management, I translated research findings into a new
+            navigation model that prioritized customer language and discovery patterns.</p>
+          <ul>
+            <li>Designed a revised IA (information architecture) focused on top search intents and clearer category
+              groupings</li>
+            <li>Iterated through multiple rounds of wireframes and interaction models</li>
+            <li>Facilitated two rounds of in-person paper prototype testing to validate comprehension and findability
+            </li>
             <li>Incorporated feedback from internal stakeholders while preserving research-backed decisions
             </li>
-        </ul>
-     <h2>Outcomes & Impact</h2>
-     <p>Post-launch data demonstrated significant improvements across engagement, revenue, and experience quality:
-    </p>
-    <ul>
-      <li>Navigation engagement: ~12% of homepage clicks interacted with navigation dropdowns (up from 0%)</li>
-      <li>Revenue impact: Strategic product placement within navigation dropdowns drove purchase increases ranging from high double-digit to low four-digit percentage gains, depending on category</li>
-        <li>Experience metrics:
-            <ul>
-              <li>System Usability Scale (SUS) increased by an average of 0.94 points (5-point Likert scale)</li>
-              <li>Likelihood-to-repurchase increased by 0.85 points (5-point Likert scale)</li>
-            </ul>
-          </li>
-    </ul>
+          </ul>
+          <h2>Outcomes & Impact</h2>
+          <p>Post-launch data demonstrated significant improvements across engagement, revenue, and experience quality:
+          </p>
+          <ul>
+            <li>Navigation engagement: ~12% of homepage clicks interacted with navigation dropdowns (up from 0%)</li>
+            <li>Revenue impact: Strategic product placement within navigation dropdowns drove purchase increases ranging
+              from high double-digit to low four-digit percentage gains, depending on category</li>
+            <li>Experience metrics:
+              <ul>
+                <li>System Usability Scale (SUS) increased by an average of 0.94 points (5-point Likert scale)</li>
+                <li>Likelihood-to-repurchase increased by 0.85 points (5-point Likert scale)</li>
+              </ul>
+            </li>
+          </ul>
 
-       <p>While multiple factors can influence UX metrics, only two major structural changes occurred during this period (the new navigation and a stepped checkout), suggesting the navigation redesign was a meaningful contributor to these gains.</p>
-       <h2>Lead Researcher Contribution</h2>
-       <ul>
-        <li>Identified a critical IA (information architecture) failure using behavioral analytics</li>
-        <li>Led mixed-methods research to uncover customer mental models</li>
-        <li>Translated insights into a scalable navigation strategy</li>
-        <li>Influenced product and design decisions through evidence-based recommendations</li>
-        <li>Measured impact using engagement, revenue, and experience metric</li>
-       </ul>
+          <p>While multiple factors can influence UX metrics, only two major structural changes occurred during this
+            period (the new navigation and a stepped checkout), suggesting the navigation redesign was a meaningful
+            contributor to these gains.</p>
+          <h2>Lead Researcher Contribution</h2>
+          <ul>
+            <li>Identified a critical IA (information architecture) failure using behavioral analytics</li>
+            <li>Led mixed-methods research to uncover customer mental models</li>
+            <li>Translated insights into a scalable navigation strategy</li>
+            <li>Influenced product and design decisions through evidence-based recommendations</li>
+            <li>Measured impact using engagement, revenue, and experience metric</li>
+          </ul>
+        </div>
       </div>
+    </section>
+
+
+  </main>
+
+  <footer class="text-body-secondary py-5">
+    <div class="container">
+      <p class="float-end mb-1">
+        <a href="#">Back to top</a>
+      </p>
+      <p class="mb-1">&copy; Kelly King</p>
+
     </div>
-  </section>
+  </footer>
+  <script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
 
+</body>
 
-</main>
-
-<footer class="text-body-secondary py-5">
-  <div class="container">
-    <p class="float-end mb-1">
-      <a href="#">Back to top</a>
-    </p>
-    <p class="mb-1">&copy; Kelly King</p>
-    
-  </div>
-</footer>
-<script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
-
-    </body>
 </html>
