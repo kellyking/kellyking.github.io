@@ -13,8 +13,6 @@
     <meta name="generator" content="Hugo 0.122.0">
     <title>Kelly King - UX Researcher</title>
 
-
-
     <style>
         * {
             margin: 0;
@@ -28,54 +26,112 @@
             width: 100%;
             overflow: hidden;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #0f0f0f;
+            background-color: #16181d;
             color: #f5f5f5;
         }
 
-        /* Main Monochrome Viewport */
+        /* Main Watercolor Wash Viewport */
         #portal {
             position: relative;
             width: 100vw;
             height: 100vh;
-            background: linear-gradient(to bottom, #1a1a1a 0%, #4a4a4a 65%, #8c8c8c 100%);
-            transition: background 1.5s ease;
+            background: linear-gradient(to bottom, #f6c27a 0%, #f59c8d 45%, #d6a2b8 80%, #9cb4d4 100%);
+            transition: background 1.8s ease;
         }
 
-        /* Sky Tone Modifiers based on Live Weather */
-        #portal.clear-day {
-            background: linear-gradient(to bottom, #2c2c2c 0%, #6e6e6e 60%, #cfcfcf 100%);
+        /* Time-of-Day Watercolor Sky Washes */
+        #portal.dawn {
+            /* Warm apricot-to-rose wash matching reference */
+            background: linear-gradient(to bottom, #f7c57c 0%, #f5a08c 42%, #dfa2b8 75%, #a8bdd9 100%);
         }
 
-        #portal.clear-night {
-            background: linear-gradient(to bottom, #050505 0%, #141414 70%, #2b2b2b 100%);
+        #portal.morning {
+            background: linear-gradient(to bottom, #89b4d4 0%, #bdd4e6 50%, #f2dec4 92%, #f5cbb0 100%);
         }
 
+        #portal.midday {
+            background: linear-gradient(to bottom, #5c8db8 0%, #93b9d6 55%, #d9e6f0 100%);
+        }
+
+        #portal.golden {
+            background: linear-gradient(to bottom, #f2b46d 0%, #eb8c7a 45%, #c78ca8 78%, #8296ba 100%);
+        }
+
+        #portal.dusk {
+            background: linear-gradient(to bottom, #2d3854 0%, #695a7a 45%, #b87b88 80%, #d99b8c 100%);
+        }
+
+        #portal.night {
+            background: linear-gradient(to bottom, #0d1321 0%, #1d2942 55%, #344666 100%);
+        }
+
+        /* Weather Overrides */
         #portal.cloudy {
-            background: linear-gradient(to bottom, #3a3a3a 0%, #5c5c5c 60%, #8a8a8a 100%);
+            background: linear-gradient(to bottom, #8c9aa8 0%, #b4bec7 55%, #d8dfe6 100%);
         }
 
         #portal.storm {
-            background: linear-gradient(to bottom, #121212 0%, #262626 65%, #404040 100%);
+            background: linear-gradient(to bottom, #2b3440 0%, #485463 55%, #707d8c 100%);
         }
 
-        /* Celestial Orb (Sun / Moon) */
+        /* Cold-Press Watercolor Paper Texture Overlay */
+        #paper-grain {
+            position: absolute;
+            inset: 0;
+            z-index: 6;
+            pointer-events: none;
+            opacity: 0.38;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+        }
+
+        /* Soft Pigment Bleed Sun / Moon */
         #celestial {
             position: absolute;
             top: 16%;
             right: 18%;
-            width: 70px;
-            height: 70px;
+            width: 85px;
+            height: 85px;
             border-radius: 50%;
-            background: radial-gradient(circle, #ffffff 30%, rgba(255, 255, 255, 0.2) 70%, transparent 100%);
-            box-shadow: 0 0 50px rgba(255, 255, 255, 0.6);
             opacity: 0;
             z-index: 1;
+            filter: blur(4px);
+            transition: top 1.2s ease, right 1.2s ease;
         }
 
-        #portal.dawn #celestial,
-        #portal.golden #celestial {
-            background: radial-gradient(circle, #fffbeb 25%, rgba(253, 224, 71, 0.45) 65%, transparent 100%);
-            box-shadow: 0 0 70px rgba(251, 191, 36, 0.85);
+        #celestial.is-sun {
+            background: radial-gradient(circle, rgba(255, 250, 235, 0.95) 20%, rgba(255, 236, 179, 0.45) 58%, transparent 75%);
+            box-shadow: 0 0 60px rgba(255, 235, 180, 0.6);
+        }
+
+        #celestial.is-moon {
+            filter: blur(1px) drop-shadow(0 0 16px rgba(235, 242, 252, 0.5));
+        }
+
+        /* Multi-Layer Watercolor Mountain Ranges */
+        #mountains {
+            position: absolute;
+            bottom: 0;
+            left: -2%;
+            width: 104%;
+            height: 74vh;
+            z-index: 3;
+            pointer-events: none;
+            transition: filter 1.5s ease;
+        }
+
+        /* Shift mountain pigment tones slightly at night or in storms */
+        #portal.night #mountains {
+            filter: brightness(0.45) saturate(0.85) hue-rotate(10deg);
+        }
+
+        #portal.dusk #mountains {
+            filter: brightness(0.75) saturate(0.95);
+        }
+
+        #portal.storm #mountains,
+        #portal.cloudy #mountains {
+            filter: saturate(0.65) brightness(0.88);
         }
 
         /* Weather Particle Layer (Clouds, Rain, Snow, Wind) */
@@ -83,51 +139,42 @@
             position: absolute;
             inset: 0;
             z-index: 4;
-            /* Places rain and snow in front of the mountains */
             pointer-events: none;
             overflow: hidden;
         }
 
+        /* Soft Watercolor Cloud Blots */
         .cloud {
             position: absolute;
-            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 70%);
+            background: radial-gradient(ellipse at 40% 45%, rgba(255, 255, 255, 0.42) 0%, rgba(240, 244, 248, 0.18) 52%, transparent 74%);
             border-radius: 50%;
-            filter: blur(8px);
+            filter: blur(14px);
         }
 
+        /* Softened Rain Streaks */
         .raindrop {
             position: absolute;
-            width: 2px;
-            height: 28px;
-            background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.75));
+            width: 1.5px;
+            height: 30px;
+            background: linear-gradient(to bottom, transparent, rgba(235, 245, 255, 0.55), transparent);
             top: -40px;
+            filter: blur(0.6px);
         }
 
+        /* Soft Painterly Snowflakes */
         .snowflake {
             position: absolute;
-            background: #ffffff;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 30%, rgba(255, 255, 255, 0) 75%);
             border-radius: 50%;
-            opacity: 0.85;
             top: -15px;
-            box-shadow: 0 0 2px rgba(255, 255, 255, 0.6);
         }
 
         .wind-streak {
             position: absolute;
-            height: 1px;
-            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.35), transparent);
+            height: 2px;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
             left: -200px;
-        }
-
-        /* Black & White Front Range / Flatirons SVG Silhouette */
-        #mountains {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 35vh;
-            z-index: 3;
-            pointer-events: none;
+            filter: blur(1.5px);
         }
 
         /* Minimalist Glassmorphic Weather HUD */
@@ -135,27 +182,27 @@
             position: absolute;
             top: 24px;
             left: 24px;
-            z-index: 5;
-            background: rgba(15, 15, 15, 0.52);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 7;
+            background: rgba(18, 22, 30, 0.46);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             padding: 14px 18px;
-            border-radius: 0;
-            min-width: 255px;
+            min-width: 260px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
         }
 
         #location {
             font-size: 0.72rem;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: #bdbdbd;
+            color: rgba(255, 255, 255, 0.85);
             margin-bottom: 3px;
         }
 
         #meta-row {
-            font-size: 0.68rem !important;
-            color: #a3a3a3;
-            margin-bottom: 8px !important;
+            font-size: 0.68rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
             letter-spacing: 0.04em;
         }
 
@@ -166,26 +213,26 @@
         }
 
         #temp {
-            font-size: 1.5rem;
+            font-size: 1.65rem;
             font-weight: 300;
             line-height: 1;
             color: #ffffff;
         }
 
         #condition {
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 400;
-            color: #e0e0e0;
+            color: rgba(255, 255, 255, 0.92);
         }
 
         #details {
             margin-top: 10px;
             padding-top: 8px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
             display: flex;
             gap: 14px;
             font-size: 0.72rem;
-            color: #cccccc;
+            color: rgba(255, 255, 255, 0.85);
         }
 
         /* Simulation Controls (Bottom Right) */
@@ -193,40 +240,39 @@
             position: absolute;
             bottom: 20px;
             right: 24px;
-            z-index: 5;
+            z-index: 7;
             display: flex;
+            flex-wrap: wrap;
+            align-items: center;
             gap: 8px;
-            background: rgba(10, 10, 10, 0.65);
+            background: rgba(18, 22, 30, 0.55);
+            backdrop-filter: blur(10px);
             padding: 8px 12px;
-            border-radius: 0;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.22);
         }
 
         #controls button {
             background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: #e5e5e5;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #f0f0f0;
             padding: 5px 10px;
             font-size: 0.75rem;
-            border-radius: 0;
             cursor: pointer;
             transition: all 0.2s;
         }
 
         #controls button:hover,
         #controls button.active {
-            background: #ffffff;
-            color: #111111;
+            background: rgba(255, 255, 255, 0.92);
+            color: #141820;
             border-color: #ffffff;
         }
 
-        /* Time Preview Slider inside Bottom-Right Controls */
         .control-divider {
             width: 1px;
             height: 18px;
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.25);
             margin: 0 4px;
-            align-self: center;
         }
 
         #time-control {
@@ -234,7 +280,7 @@
             align-items: center;
             gap: 8px;
             font-size: 0.75rem;
-            color: #e5e5e5;
+            color: #f0f0f0;
         }
 
         #time-slider {
@@ -247,81 +293,187 @@
             min-width: 58px;
             text-align: right;
             font-variant-numeric: tabular-nums;
-            color: #bdbdbd;
-        }
-
-
-
-
-        /* Muted, Natural Colorado Sky Colors by Time of Day */
-        #portal.dawn {
-            background: linear-gradient(to bottom, #283344 0%, #5c6378 48%, #a68c82 82%, #d8c2b0 100%);
-        }
-
-        #portal.morning {
-            background: linear-gradient(to bottom, #3b5978 0%, #6d8ba8 55%, #b8cad9 100%);
-        }
-
-        #portal.midday {
-            background: linear-gradient(to bottom, #2c5270 0%, #6691b0 60%, #c6d8e6 100%);
-        }
-
-        #portal.golden {
-            background: linear-gradient(to bottom, #354761 0%, #69768c 45%, #b59e8c 78%, #dec7ad 100%);
-        }
-
-        #portal.dusk {
-            background: linear-gradient(to bottom, #131824 0%, #2b3245 50%, #524b5e 82%, #7d676e 100%);
-        }
-
-        #portal.night {
-            background: linear-gradient(to bottom, #070a10 0%, #111622 65%, #1d2433 100%);
-        }
-
-        /* Weather Overrides (Overcast & Storm Skies) */
-        #portal.cloudy {
-            background: linear-gradient(to bottom, #47525e 0%, #667280 60%, #929ca6 100%);
-        }
-
-        #portal.storm {
-            background: linear-gradient(to bottom, #1e242b 0%, #333b45 65%, #4a535e 100%);
+            color: rgba(255, 255, 255, 0.8);
         }
     </style>
+
+
     <script src="https://jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cloudflare.com/ajax/libs/velocity/1.5.2/velocity.min.js"></script>
 </head>
 
 <body>
 
-    <div id="portal" class="clear-day">
+    <div id="portal" class="dawn">
+        <!-- Cold-Press Paper Texture -->
+        <div id="paper-grain"></div>
+
         <!-- Sun / Moon -->
         <div id="celestial"></div>
 
         <!-- Dynamic Weather Animations -->
         <div id="weather-layer"></div>
 
-        <!-- Monochrome Front Range & Flatirons Silhouette -->
-        <svg id="mountains" viewBox="0 0 1440 500" preserveAspectRatio="none">
-            <polygon fill="#3a3a3a" points="
-                0,500
-                0,192 22,188 45,180 68,175 92,163 115,165 138,174 162,185 186,196 212,205
-                238,210 264,198 288,185 312,175 335,172 358,182 382,192 406,184 430,175
-                452,180 475,188 498,176 522,160 546,142 570,124 594,108 618,92 642,84
-                662,82 680,88 698,80 716,74 734,76 752,86 770,96 792,112 815,126
-                838,136 862,148 886,162 910,174 934,182 958,186 982,192 1006,195 1030,188
-                1054,182 1078,188 1102,196 1126,204 1150,214 1174,224 1198,232 1222,238
-                1246,244 1270,252 1294,258 1318,262 1342,265 1366,268 1390,270 1415,271 1440,272
-                1440,500
-            " />
+        <!-- Hand-Traced Watercolor Mountain Painting (Matching Reference Composition) -->
+        <svg id="mountains" viewBox="0 0 1000 720" preserveAspectRatio="none">
+            <defs>
+                <!-- Subtle organic watercolor paper bleed -->
+                <filter id="watercolor-bleed" x="-4%" y="-6%" width="108%" height="112%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="4" seed="8"
+                        result="noise" />
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R"
+                        yChannelSelector="G" />
+                </filter>
+
+                <!-- Layer 1: Distant Warm Lavender-Taupe Ridge -->
+                <linearGradient id="ref-wash-1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#c2a3b3" stop-opacity="0.82" />
+                    <stop offset="45%" stop-color="#d9bcc7" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#e8d0d5" stop-opacity="0.05" />
+                </linearGradient>
+
+                <!-- Layer 2: Prominent Left Peak & Dusty Blue-Violet Ridge -->
+                <linearGradient id="ref-wash-2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#8ca3bf" stop-opacity="0.88" />
+                    <stop offset="35%" stop-color="#b8c4d9" stop-opacity="0.58" />
+                    <stop offset="85%" stop-color="#e3cdd6" stop-opacity="0.12" />
+                    <stop offset="100%" stop-color="#e3cdd6" stop-opacity="0" />
+                </linearGradient>
+
+                <!-- Layer 3: Soft Misty Periwinkle Ridge -->
+                <linearGradient id="ref-wash-3" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7fa2c4" stop-opacity="0.85" />
+                    <stop offset="45%" stop-color="#afc7de" stop-opacity="0.5" />
+                    <stop offset="90%" stop-color="#dce6f0" stop-opacity="0.08" />
+                    <stop offset="100%" stop-color="#dce6f0" stop-opacity="0" />
+                </linearGradient>
+
+                <!-- Layer 4: Smooth Mid-Distance Cerulean Wash -->
+                <linearGradient id="ref-wash-4" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#5a91bd" stop-opacity="0.92" />
+                    <stop offset="45%" stop-color="#8eb8d9" stop-opacity="0.68" />
+                    <stop offset="88%" stop-color="#cce0f0" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#cce0f0" stop-opacity="0" />
+                </linearGradient>
+
+                <!-- Layer 5: Scalloped Cobalt Tree-Line Ridge -->
+                <linearGradient id="ref-wash-5" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#225b9c" stop-opacity="0.96" />
+                    <stop offset="35%" stop-color="#3c78b8" stop-opacity="0.85" />
+                    <stop offset="85%" stop-color="#85b3db" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#b5d3eb" stop-opacity="0.1" />
+                </linearGradient>
+
+                <!-- Layer 6: Deep Ultramarine Scalloped Ridge -->
+                <linearGradient id="ref-wash-6" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0d4282" stop-opacity="0.98" />
+                    <stop offset="40%" stop-color="#2864a8" stop-opacity="0.92" />
+                    <stop offset="90%" stop-color="#6096cc" stop-opacity="0.65" />
+                    <stop offset="100%" stop-color="#8bb8e0" stop-opacity="0.3" />
+                </linearGradient>
+
+                <!-- Layer 7: Slate-Teal Mid-Foreground Hill -->
+                <linearGradient id="ref-wash-7" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2a5d82" stop-opacity="0.98" />
+                    <stop offset="55%" stop-color="#43789c" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#6396b5" stop-opacity="0.9" />
+                </linearGradient>
+
+                <!-- Layer 8: Dark Teal-Pine Textured Tree Canopy -->
+                <linearGradient id="ref-wash-8" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0f313d" stop-opacity="0.99" />
+                    <stop offset="45%" stop-color="#275361" stop-opacity="0.98" />
+                    <stop offset="85%" stop-color="#406d7a" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#1c3d47" stop-opacity="1" />
+                </linearGradient>
+
+                <!-- Layer 9: Deepest Forest Green-Black Foreground Edge -->
+                <linearGradient id="ref-wash-9" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0a2429" stop-opacity="1" />
+                    <stop offset="50%" stop-color="#16383d" stop-opacity="1" />
+                    <stop offset="100%" stop-color="#091c1f" stop-opacity="1" />
+                </linearGradient>
+            </defs>
+
+            <g filter="url(#watercolor-bleed)">
+                <!-- 1. Distant Warm Mauve Horizon Ridge -->
+                <path fill="url(#ref-wash-1)" stroke="#a38294" stroke-width="1.2" stroke-opacity="0.55" d="
+            M -20,380 L -20,108
+            Q 45,106 95,94 Q 145,86 195,98 Q 250,108 310,102
+            Q 375,96 435,88 Q 485,84 535,105 Q 590,115 655,95
+            Q 720,82 785,92 Q 860,96 930,78 Q 975,68 1020,62
+            L 1020,380 Z" />
+
+                <!-- 2. Prominent Sharp Left Peak & Sweeping Saddle -->
+                <path fill="url(#ref-wash-2)" stroke="#7c92b0" stroke-width="1.5" stroke-opacity="0.65" d="
+            M -20,440 L -20,132
+            Q 60,128 135,118 Q 205,104 255,74 L 285,52 L 315,76
+            Q 348,96 385,92 Q 425,88 475,114 Q 535,134 605,122
+            Q 675,108 755,118 Q 845,122 930,96 Q 980,82 1020,76
+            L 1020,440 Z" />
+
+                <!-- 3. Soft Misty Interlocking Ridges -->
+                <path fill="url(#ref-wash-3)" stroke="#6d92b8" stroke-width="1.5" stroke-opacity="0.6" d="
+            M -20,500 L -20,192
+            Q 65,212 155,218 Q 245,222 335,192 Q 425,165 515,172
+            Q 590,178 655,152 Q 725,128 795,142 Q 875,154 950,136
+            Q 990,128 1020,126 L 1020,500 Z" />
+
+                <!-- 4. Smooth Cerulean Slope Sweeping Right-to-Left -->
+                <path fill="url(#ref-wash-4)" stroke="#4c84b5" stroke-width="1.8" stroke-opacity="0.7" d="
+            M -20,560 L -20,256
+            Q 75,264 175,286 Q 275,304 375,268 Q 485,228 595,212
+            Q 710,194 820,172 Q 915,154 1020,168
+            L 1020,560 Z" />
+
+                <!-- 5. Scalloped Cobalt Blue Tree-Line Ridge -->
+                <path fill="url(#ref-wash-5)" stroke="#184e8c" stroke-width="2.2" stroke-opacity="0.8" d="
+            M -20,620 L -20,335
+            Q 15,328 35,342 Q 60,340 85,356 Q 115,352 145,368
+            Q 180,362 215,376 Q 255,368 295,382 Q 340,375 385,392
+            Q 435,388 485,405 Q 545,402 605,396 Q 665,384 715,362
+            Q 755,338 795,342 Q 845,348 895,368 Q 955,382 1020,375
+            L 1020,620 Z" />
+
+                <!-- 6. Deep Ultramarine Ruffled Canopy Ridge -->
+                <path fill="url(#ref-wash-6)" stroke="#08336b" stroke-width="2.5" stroke-opacity="0.88" d="
+            M -20,680 L -20,404
+            Q 20,396 55,408 Q 90,398 125,412 Q 165,402 205,416
+            Q 245,404 285,418 Q 325,406 365,416 Q 405,398 445,408
+            Q 495,402 545,424 Q 605,436 665,454 Q 735,468 805,486
+            Q 885,498 960,516 Q 995,522 1020,526
+            L 1020,680 Z" />
+
+                <!-- 7. Rounded Slate-Blue Foreground Knoll -->
+                <path fill="url(#ref-wash-7)" stroke="#1f4e70" stroke-width="2.2" stroke-opacity="0.85" d="
+            M -20,720 L -20,552
+            Q 45,532 105,508 Q 165,476 225,482 Q 290,488 355,512
+            Q 420,532 490,545 Q 560,555 630,568
+            L 630,720 Z" />
+
+                <!-- 8. Dark Teal Ruffled Forest Canopy -->
+                <path fill="url(#ref-wash-8)" stroke="#09242e" stroke-width="2.8" stroke-opacity="0.92" d="
+            M -20,720 L -20,635
+            Q 40,624 95,634 Q 155,612 215,618 Q 275,588 335,596
+            Q 395,565 455,554 Q 515,522 575,528 Q 635,515 695,536
+            Q 755,548 815,578 Q 875,586 935,598 Q 980,594 1020,604
+            L 1020,720 Z" />
+
+                <!-- 9. Deep Forest Green-Black Base Tree Line -->
+                <path fill="url(#ref-wash-9)" stroke="#051417" stroke-width="3" stroke-opacity="0.95" d="
+            M -20,720 L -20,658
+            Q 25,644 65,654 Q 105,636 145,648 Q 190,638 235,656
+            Q 285,652 335,672 Q 385,664 435,682 Q 490,668 545,678
+            Q 605,660 665,672 Q 725,656 785,666 Q 845,648 905,658
+            Q 965,646 1020,656
+            L 1020,720 Z" />
+            </g>
         </svg>
-
-
-
 
         <!-- Live Weather Data Overlay -->
         <div id="hud">
             <div id="location">Superior, CO &bull; 39.95°N, 105.17°W</div>
-            <div id="meta-row" style="font-size: 0.78rem; color: #a3a3a3; margin-bottom: 12px; letter-spacing: 0.05em;">
+            <div id="meta-row">
                 Elev: 5,495 ft &bull; <span id="local-time">--:-- -- MST</span>
             </div>
             <div id="temp-row">
@@ -354,17 +506,22 @@
         const $portal = $('#portal');
         const $weatherLayer = $('#weather-layer');
         const $celestial = $('#celestial');
+
         let activeTimers = [];
         let liveWeatherState = null;
-
-        let previewHourOverride = null; // null = use live Superior time
+        let previewHourOverride = null;
         let currentSceneMode = 'clear';
         let currentWindSpeed = 5;
 
+        function formatDecimalHour(decimalHour) {
+            const hrs = Math.floor(decimalHour);
+            const mins = Math.round((decimalHour - hrs) * 60);
+            const period = hrs >= 12 ? 'PM' : 'AM';
+            const displayHr = hrs % 12 === 0 ? 12 : hrs % 12;
+            const displayMin = mins < 10 ? '0' + mins : mins;
+            return `${displayHr}:${displayMin} ${period}`;
+        }
 
-
-        // Live Clock (pauses live updates while previewing with the slider)
-        // Live Day, Date & Clock locked to Superior, CO (America/Denver)
         function updateSuperiorClock() {
             const now = new Date();
             const datePart = now.toLocaleDateString('en-US', {
@@ -388,18 +545,66 @@
 
             $('#local-time').text(`${datePart} • ${timePart}`);
 
-            // Sync slider thumb to current live hour
             const denverDate = new Date(now.toLocaleString('en-US', { timeZone: 'America/Denver' }));
             const liveHour = denverDate.getHours() + (Math.round(denverDate.getMinutes() / 15) * 0.25);
             $('#time-slider').val(liveHour);
         }
 
-        // Start the clock immediately and refresh every 15 seconds
-        updateSuperiorClock();
-        setInterval(updateSuperiorClock, 15000);
+        function getSuperiorTimePhase() {
+            let hour;
+            if (previewHourOverride !== null) {
+                hour = previewHourOverride;
+            } else {
+                const denverTimeStr = new Date().toLocaleString('en-US', { timeZone: 'America/Denver' });
+                const denverDate = new Date(denverTimeStr);
+                hour = denverDate.getHours() + (denverDate.getMinutes() / 60);
+            }
 
+            if (hour >= 5.5 && hour < 7.5) return { phase: 'dawn', isDay: true, orbTop: '24%', orbRight: '16%' };
+            if (hour >= 7.5 && hour < 11.0) return { phase: 'morning', isDay: true, orbTop: '18%', orbRight: '24%' };
+            if (hour >= 11.0 && hour < 15.5) return { phase: 'midday', isDay: true, orbTop: '12%', orbRight: '38%' };
+            if (hour >= 15.5 && hour < 17.5) return { phase: 'golden', isDay: true, orbTop: '22%', orbRight: '68%' };
+            if (hour >= 17.5 && hour < 19.0) return { phase: 'dusk', isDay: false, orbTop: '26%', orbRight: '76%' };
+            return { phase: 'night', isDay: false, orbTop: '15%', orbRight: '24%' };
+        }
 
-        // Clear running Velocity animations and timers before switching weather modes
+        function getMoonPhaseData(date = new Date()) {
+            const synodicMonth = 29.53058867;
+            const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
+            const daysSince = (date.getTime() - knownNewMoon) / (1000 * 60 * 60 * 24);
+            const phase = (((daysSince % synodicMonth) + synodicMonth) % synodicMonth) / synodicMonth;
+            return { phase };
+        }
+
+        function buildMoonSVG(phase) {
+            const r = 45;
+            const cx = 50;
+            const cy = 50;
+
+            const illum = 0.5 * (1 - Math.cos(2 * Math.PI * phase));
+            const isWaxing = phase <= 0.5;
+            const rx = Math.abs(Math.cos(2 * Math.PI * phase)) * r;
+
+            const outerSweep = isWaxing ? 1 : 0;
+            const termSweep = isWaxing ? (phase < 0.25 ? 0 : 1) : (phase < 0.75 ? 0 : 1);
+
+            let litPath = '';
+            if (illum <= 0.01) {
+                litPath = '';
+            } else if (illum >= 0.99) {
+                litPath = `M ${cx - r},${cy} A ${r},${r} 0 1,0 ${cx + r},${cy} A ${r},${r} 0 1,0 ${cx - r},${cy} Z`;
+            } else {
+                litPath = `M ${cx},${cy - r} A ${r},${r} 0 0,${outerSweep} ${cx},${cy + r} A ${rx},${r} 0 0,${termSweep} ${cx},${cy - r} Z`;
+            }
+
+            const pathTag = litPath ? `<path d="${litPath}" fill="#f8fafc" />` : '';
+
+            return `<svg viewBox="0 0 100 100" width="100%" height="100%">
+                <circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(255, 255, 255, 0.08)" />
+                ${pathTag}
+            </svg>`;
+        }
+
         function clearWeather() {
             activeTimers.forEach(timer => clearInterval(timer));
             activeTimers = [];
@@ -408,45 +613,56 @@
             $celestial.velocity('stop', true);
         }
 
-        // 1. Sun / Moon Pulse Animation
-        function showCelestial(isDay) {
-            $celestial.css({
-                width: isDay ? '75px' : '50px',
-                height: isDay ? '75px' : '50px',
-                boxShadow: isDay
-                    ? '0 0 65px rgba(255, 255, 255, 0.75)'
-                    : '0 0 30px rgba(255, 255, 255, 0.35)'
-            }).velocity({ opacity: isDay ? 0.9 : 0.75 }, { duration: 1200 });
+        function showCelestial(timeInfo) {
+            const isDay = timeInfo.isDay;
+
+            $celestial
+                .removeClass('is-sun is-moon')
+                .addClass(isDay ? 'is-sun' : 'is-moon')
+                .css({
+                    top: timeInfo.orbTop,
+                    right: timeInfo.orbRight,
+                    width: isDay ? '85px' : '50px',
+                    height: isDay ? '85px' : '50px'
+                });
+
+            if (isDay) {
+                $celestial.empty();
+            } else {
+                const { phase } = getMoonPhaseData();
+                $celestial.html(buildMoonSVG(phase));
+            }
+
+            $celestial.velocity({ opacity: isDay ? 0.88 : 0.85 }, { duration: 1200 });
 
             function pulseOrb() {
                 $celestial
-                    .velocity({ scale: 1.07 }, { duration: 3500, easing: 'easeInOutSine' })
-                    .velocity({ scale: 1.0 }, { duration: 3500, easing: 'easeInOutSine', complete: pulseOrb });
+                    .velocity({ scale: 1.05 }, { duration: 3800, easing: 'easeInOutSine' })
+                    .velocity({ scale: 1.0 }, { duration: 3800, easing: 'easeInOutSine', complete: pulseOrb });
             }
             pulseOrb();
         }
 
-        // 2. Drifting Monochrome Clouds
         function spawnCloud(initialX) {
-            const $cloud = $('<div class="cloud"></div>');
-            const width = Math.random() * 350 + 220;
-            const height = width * 0.42;
+            const $cloud = $('<div>').addClass('cloud');
+            const width = Math.random() * 420 + 260;
+            const height = width * 0.38;
             const startX = initialX !== undefined ? initialX : -width;
-            const topY = Math.random() * ($(window).height() * 0.38);
-            const duration = Math.random() * 25000 + 25000;
+            const topY = Math.random() * ($(window).height() * 0.35);
+            const duration = Math.random() * 30000 + 30000;
 
             $cloud.css({
                 width: width + 'px',
                 height: height + 'px',
                 left: startX + 'px',
                 top: topY + 'px',
-                opacity: Math.random() * 0.4 + 0.3
+                opacity: Math.random() * 0.35 + 0.25
             });
 
             $weatherLayer.append($cloud);
 
             $cloud.velocity({
-                left: $(window).width() + 100 + 'px'
+                left: $(window).width() + 120 + 'px'
             }, {
                 duration: duration,
                 easing: 'linear',
@@ -455,36 +671,35 @@
                 }
             });
         }
-        function startClouds(density = 6) {
+
+        function startClouds(density = 5) {
             for (let i = 0; i < density; i++) {
                 spawnCloud(Math.random() * $(window).width());
             }
             const timer = setInterval(() => {
                 if (document.visibilityState === 'visible') spawnCloud();
-            }, 5500);
+            }, 6500);
             activeTimers.push(timer);
         }
-        // 3. Falling Rain Animation
+
         function startRain() {
             const timer = setInterval(() => {
                 if (document.visibilityState !== 'visible') return;
-                const $drop = $('<div class="raindrop"></div>');
+                const $drop = $('<div>').addClass('raindrop');
                 const startX = Math.random() * ($(window).width() + 100);
-                const duration = Math.random() * 350 + 400;
+                const duration = Math.random() * 350 + 420;
 
                 $drop.css({
                     left: startX + 'px',
                     top: '-40px',
-                    width: '2px',
-                    height: '32px',
-                    opacity: Math.random() * 0.4 + 0.5
+                    opacity: Math.random() * 0.4 + 0.45
                 });
 
                 $weatherLayer.append($drop);
 
                 $drop.velocity({
                     top: $(window).height() + 40 + 'px',
-                    left: (startX - 45) + 'px' // Slight Front Range wind slant
+                    left: (startX - 45) + 'px'
                 }, {
                     duration: duration,
                     easing: 'linear',
@@ -492,17 +707,15 @@
                         $drop.remove();
                     }
                 });
-            }, 35);
+            }, 38);
             activeTimers.push(timer);
         }
-        // 4. Drifting Colorado Snowflakes
+
         function startSnow() {
             const timer = setInterval(() => {
                 if (document.visibilityState !== 'visible') return;
-                const $flake = $('<div class="snowflake"></div>');
-
-                // Finer flakes: 1.5px to 4px
-                const size = Math.random() * 2.5 + 1.5;
+                const $flake = $('<div>').addClass('snowflake');
+                const size = Math.random() * 3.5 + 2;
                 const startX = Math.random() * $(window).width();
                 const driftX = (Math.random() - 0.5) * 160;
                 const duration = Math.random() * 3500 + 4500;
@@ -530,22 +743,26 @@
             }, 55);
             activeTimers.push(timer);
         }
-        // 5. High-Speed Front Range Wind Streaks
+
         function startWind(intensity = 400) {
             const timer = setInterval(() => {
                 if (document.visibilityState !== 'visible') return;
-                const $streak = $('');
-                const width = Math.random() * 220 + 100;
+                const $streak = $('<div>').addClass('wind-streak');
+                const width = Math.random() * 240 + 120;
                 const topY = Math.random() * ($(window).height() * 0.65);
+
                 $streak.css({
                     width: width + 'px',
                     top: topY + 'px'
                 });
+
                 $weatherLayer.append($streak);
+
                 $streak.velocity({
+
                     left: $(window).width() + 200 + 'px'
                 }, {
-                    duration: Math.random() * 600 + 500,
+                    duration: Math.random() * 650 + 550,
                     easing: 'easeOutQuad',
                     complete: function () {
                         $streak.remove();
@@ -554,23 +771,20 @@
             }, intensity);
             activeTimers.push(timer);
         }
-        // Render Weather Scene & Time Phase
         function renderScene(mode, windSpeed = 5) {
             currentSceneMode = mode;
             currentWindSpeed = windSpeed;
             clearWeather();
             const timeInfo = getSuperiorTimePhase();
-
             $portal.removeClass('dawn morning midday golden dusk night cloudy storm');
-
             if (mode === 'clear') {
                 $portal.addClass(timeInfo.phase);
                 showCelestial(timeInfo);
                 startClouds(2);
             } else if (mode === 'cloudy') {
                 $portal.addClass(timeInfo.isDay ? 'cloudy' : 'night');
-                $celestial.velocity({ opacity: timeInfo.isDay ? 0.15 : 0.08 }, { duration: 800 });
-                startClouds(8);
+                $celestial.velocity({ opacity: timeInfo.isDay ? 0.18 : 0.1 }, { duration: 800 });
+                startClouds(7);
             } else if (mode === 'rain') {
                 $portal.addClass(timeInfo.isDay ? 'storm' : 'night');
                 $celestial.velocity({ opacity: 0 }, { duration: 800 });
@@ -582,12 +796,10 @@
                 startClouds(6);
                 startSnow();
             }
-
             if (windSpeed > 15) {
                 startWind(450);
             }
         }
-        // Map WMO Weather Codes from Open-Meteo to Human Descriptions & Modes
         function decodeWeather(code) {
             if (code === 0) return { label: 'Clear Sky', mode: 'clear' };
             if (code >= 1 && code <= 3) return { label: 'Partly Cloudy', mode: 'cloudy' };
@@ -600,7 +812,6 @@
             }
             return { label: 'Clear', mode: 'clear' };
         }
-        // Fetch Live Superior, CO Weather (Lat: 39.9528, Lon: -105.1686)
         function fetchSuperiorWeather() {
             const params = new URLSearchParams({
                 latitude: 39.9528,
@@ -620,10 +831,8 @@
                 const temp = Math.round(current.temperature_2m);
                 const wind = Math.round(current.wind_speed_10m);
                 const humidity = current.relative_humidity_2m;
-                const isDay = current.is_day === 1;
                 const weatherInfo = decodeWeather(current.weather_code);
 
-                // Update HUD
                 $('#temp').text(temp + '°');
                 $('#condition').text(weatherInfo.label);
                 $('#wind').text('Wind: ' + wind + ' mph');
@@ -631,115 +840,26 @@
 
                 liveWeatherState = {
                     mode: weatherInfo.mode,
-                    isDay: isDay,
                     wind: wind
                 };
 
-                renderScene(liveWeatherState.mode, liveWeatherState.isDay, liveWeatherState.wind);
+                renderScene(liveWeatherState.mode, liveWeatherState.wind);
             }).fail(function (jqXHR, textStatus, errorThrown) {
                 console.error('Weather API Error:', textStatus, errorThrown);
                 $('#condition').text('Offline Mode');
-                renderScene('clear', true, 5);
+                renderScene('clear', 5);
             });
         }
-
-        // Helper to format decimal hours (e.g., 16.5 -> "4:30 PM")
-        function formatDecimalHour(decimalHour) {
-            const hrs = Math.floor(decimalHour);
-            const mins = Math.round((decimalHour - hrs) * 60);
-            const period = hrs >= 12 ? 'PM' : 'AM';
-            const displayHr = hrs % 12 === 0 ? 12 : hrs % 12;
-            const displayMin = mins < 10 ? '0' + mins : mins;
-            return `${displayHr}:${displayMin} ${period}`;
-        }
-
-
-        // Get current hour (either from slider override or Superior's live clock)
-        function getSuperiorTimePhase() {
-            let hour;
-            if (previewHourOverride !== null) {
-                hour = previewHourOverride;
-            } else {
-                const denverTimeStr = new Date().toLocaleString('en-US', { timeZone: 'America/Denver' });
-                const denverDate = new Date(denverTimeStr);
-                hour = denverDate.getHours() + (denverDate.getMinutes() / 60);
-            }
-
-            if (hour >= 5.5 && hour < 7.5) return { phase: 'dawn', isDay: true, orbTop: '34%', orbRight: '14%' };
-            if (hour >= 7.5 && hour < 11.0) return { phase: 'morning', isDay: true, orbTop: '22%', orbRight: '22%' };
-            if (hour >= 11.0 && hour < 15.5) return { phase: 'midday', isDay: true, orbTop: '12%', orbRight: '35%' };
-            if (hour >= 15.5 && hour < 17.5) return { phase: 'golden', isDay: true, orbTop: '28%', orbRight: '68%' };
-            if (hour >= 17.5 && hour < 19.0) return { phase: 'dusk', isDay: false, orbTop: '36%', orbRight: '78%' };
-            return { phase: 'night', isDay: false, orbTop: '16%', orbRight: '25%' };
-        }
-
-        // Updated Sun / Moon Pulse with Time-of-Day Positioning
-        function showCelestial(timeInfo) {
-            const isDay = timeInfo.isDay;
-            $celestial.css({
-                top: timeInfo.orbTop,
-                right: timeInfo.orbRight,
-                width: isDay ? '75px' : '48px',
-                height: isDay ? '75px' : '48px',
-                boxShadow: isDay
-                    ? '0 0 65px rgba(255, 255, 255, 0.8)'
-                    : '0 0 28px rgba(255, 255, 255, 0.35)'
-            }).velocity({ opacity: isDay ? 0.92 : 0.75 }, { duration: 1200 });
-
-            function pulseOrb() {
-                $celestial
-                    .velocity({ scale: 1.07 }, { duration: 3500, easing: 'easeInOutSine' })
-                    .velocity({ scale: 1.0 }, { duration: 3500, easing: 'easeInOutSine', complete: pulseOrb });
-            }
-            pulseOrb();
-        }
-
-        // Updated renderScene using Superior's Time Phase
-        function renderScene(mode, windSpeed = 5) {
-            clearWeather();
-            const timeInfo = getSuperiorTimePhase();
-
-            $portal.removeClass('dawn morning midday golden dusk night cloudy storm');
-
-            if (mode === 'clear') {
-                $portal.addClass(timeInfo.phase);
-                showCelestial(timeInfo);
-                startClouds(2);
-            } else if (mode === 'cloudy') {
-                $portal.addClass(timeInfo.isDay ? 'cloudy' : 'night');
-                $celestial.velocity({ opacity: timeInfo.isDay ? 0.15 : 0.08 }, { duration: 800 });
-                startClouds(8);
-            } else if (mode === 'rain') {
-                $portal.addClass(timeInfo.isDay ? 'storm' : 'night');
-                $celestial.velocity({ opacity: 0 }, { duration: 800 });
-                startClouds(7);
-                startRain();
-            } else if (mode === 'snow') {
-                $portal.addClass(timeInfo.isDay ? 'cloudy' : 'night');
-                $celestial.velocity({ opacity: 0 }, { duration: 800 });
-                startClouds(6);
-                startSnow();
-            }
-
-            if (windSpeed > 15) {
-                startWind(450);
-            }
-        }
-
-        // Handle Time Slider Scrubbing
         $('#time-slider').on('input', function () {
             previewHourOverride = parseFloat($(this).val());
             $('#time-preview-label').text(formatDecimalHour(previewHourOverride));
             updateSuperiorClock();
             renderScene(currentSceneMode, currentWindSpeed);
         });
-
-        // Handle Weather Mode Buttons (Clicking "Live" also resets the time slider)
         $('#controls button').on('click', function () {
             $('#controls button').removeClass('active');
             $(this).addClass('active');
             const selectedMode = $(this).data('mode');
-
             if (selectedMode === 'live') {
                 previewHourOverride = null;
                 $('#time-preview-label').text('Live Time');
@@ -751,107 +871,10 @@
                 renderScene(selectedMode, 5);
             }
         });
-
-        // Calculate real lunar phase (0.0 = New Moon, 0.25 = First Quarter, 0.5 = Full, 0.75 = Last Quarter)
-        function getMoonPhaseData(date = new Date()) {
-            const synodicMonth = 29.53058867;
-            const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
-            const daysSince = (date.getTime() - knownNewMoon) / (1000 * 60 * 60 * 24);
-            const phase = ((daysSince % synodicMonth) + synodicMonth) % synodicMonth / synodicMonth;
-            return { phase };
-        }
-
-        // Build a clean SVG Moon with exact phase terminator curve
-        function buildMoonSVG(phase) {
-            const r = 45;
-            const cx = 50;
-            const cy = 50;
-
-            const illum = 0.5 * (1 - Math.cos(2 * Math.PI * phase));
-            const isWaxing = phase <= 0.5;
-            const rx = Math.abs(Math.cos(2 * Math.PI * phase)) * r;
-
-            const outerSweep = isWaxing ? 1 : 0;
-            const termSweep = isWaxing ? (phase < 0.25 ? 0 : 1) : (phase < 0.75 ? 0 : 1);
-
-            let litPath = '';
-            if (illum <= 0.01) {
-                litPath = '';
-            } else if (illum >= 0.99) {
-                litPath = `M ${cx - r},${cy} A ${r},${r} 0 1,0 ${cx + r},${cy} A ${r},${r} 0 1,0 ${cx - r},${cy} Z`;
-            } else {
-                litPath = `
-            M ${cx},${cy - r}
-            A ${r},${r} 0 0,${outerSweep} ${cx},${cy + r}
-            A ${rx},${r} 0 0,${termSweep} ${cx},${cy - r}
-            Z
-        `;
-            }
-
-            return `
-        <svg viewBox="0 0 100 100" width="100%" height="100%">
-            <circle cx="50" cy="50" r="45" fill="#1e2636" opacity="0.55" />
-            <path d="${litPath}" fill="#f1f5f9" />
-        </svg>
-    `;
-        }
-
-        // Sun / Moon Renderer
-        function showCelestial(timeInfo) {
-            const isDay = timeInfo.isDay;
-            $celestial.velocity('stop', true);
-
-            if (isDay) {
-                $celestial
-                    .removeClass('is-moon')
-                    .addClass('is-sun')
-                    .empty()
-                    .css({
-                        top: timeInfo.orbTop,
-                        right: timeInfo.orbRight,
-                        width: '75px',
-                        height: '75px',
-                        transform: 'scale(1)'
-                    })
-                    .velocity({ opacity: 0.92 }, { duration: 1200 });
-
-                function pulseSun() {
-                    $celestial
-                        .velocity({ scale: 1.07 }, { duration: 3500, easing: 'easeInOutSine' })
-                        .velocity({ scale: 1.0 }, { duration: 3500, easing: 'easeInOutSine', complete: pulseSun });
-                }
-                pulseSun();
-            } else {
-                const moonData = getMoonPhaseData(new Date());
-                $celestial
-                    .removeClass('is-sun')
-                    .addClass('is-moon')
-                    .html(buildMoonSVG(moonData.phase))
-                    .css({
-                        top: timeInfo.orbTop,
-                        right: timeInfo.orbRight,
-                        width: '54px',
-                        height: '54px',
-                        transform: 'scale(1) rotate(-18deg)'
-                    })
-                    .velocity({ opacity: 0.92 }, { duration: 1200 });
-            }
-        }
-
-        // Handle Bottom-Right Preview Buttons
-        $('#controls button').on('click', function () {
-            $('#controls button').removeClass('active');
-            $(this).addClass('active');
-            const selectedMode = $(this).data('mode');
-            if (selectedMode === 'live' && liveWeatherState) {
-                renderScene(liveWeatherState.mode, liveWeatherState.isDay, liveWeatherState.wind);
-            } else if (selectedMode !== 'live') {
-                renderScene(selectedMode, true, selectedMode === 'wind' ? 30 : 5);
-            }
-        });
-        // Initial load + refresh every 15 minutes
+        updateSuperiorClock();
+        setInterval(updateSuperiorClock, 15000);
         fetchSuperiorWeather();
-        setInterval(fetchSuperiorWeather, 15 * 60 * 1000);
+        setInterval(fetchSuperiorWeather, 600000);
     });
 </script>
 
