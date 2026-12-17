@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/velocity/1.2.1/velocity.min.js"></script>
+    <script src="http://cdn.jsdelivr.net/velocity/1.2.1/velocity.ui.min.js"></script>
+    <script src=" https://cdnjs.cloudflare.com/ajax/libs/randomcolor/0.6.1/randomColor.min.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Kelly King">
+    <meta name="generator" content="Hugo 0.122.0">
+    <title>Kelly King - UX Researcher</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #f7f5f0;
+        }
+
+        #paper-backdrop {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 45%, #fbfaf7 0%, #f2efe9 100%);
+            z-index: 1;
+        }
+
+        #watercolor-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .wash-pebble {
+            mix-blend-mode: multiply;
+            filter: url('#watercolor-wash');
+        }
+
+        #paper-texture {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 3;
+            pointer-events: none;
+            opacity: 0.22;
+            mix-blend-mode: multiply;
+        }
+
+        .svg-filters {
+            position: absolute;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+        }
+    </style>
+    <script src="https://jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cloudflare.com/ajax/libs/velocity/1.5.2/velocity.min.js"></script>
+</head>
+
+<body>
+    <svg class="svg-filters" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <!-- Clean, subtle organic edge displacement -->
+            <filter id="watercolor-wash" x="-20%" y="-20%" width="140%" height="140%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="4" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G"
+                    result="warped" />
+                <feGaussianBlur in="warped" stdDeviation="0.5" />
+            </filter>
+
+            <!-- Cold-press paper tooth texture -->
+            <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="2" result="noise" />
+                <feDiffuseLighting in="noise" lighting-color="#ffffff" surfaceScale="0.85" result="light">
+                    <feDistantLight azimuth="45" elevation="60" />
+                </feDiffuseLighting>
+            </filter>
+        </defs>
+    </svg>
+
+    <div id="paper-backdrop"></div>
+    <svg id="watercolor-canvas" xmlns="http://www.w3.org/2000/svg">
+        <defs id="wash-gradients"></defs>
+    </svg>
+    <svg id="paper-texture" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100%" height="100%" filter="url(#paper-grain)" />
+    </svg>
+
+    <script>
+        (function () {
+            const svgNS = "http://www.w3.org/2000/svg";
+            const canvas = document.getElementById('watercolor-canvas');
+            const defs = document.getElementById('wash-gradients');
+            const shapeCount = 15;
+
+            const palette = [
+                { center: 'rgba(196, 212, 198, 0.42)', edge: 'rgba(155, 180, 162, 0.68)', stroke: 'rgba(130, 155, 138, 0.35)' },
+                { center: 'rgba(186, 214, 214, 0.40)', edge: 'rgba(145, 185, 190, 0.65)', stroke: 'rgba(115, 158, 165, 0.35)' },
+                { center: 'rgba(212, 216, 194, 0.42)', edge: 'rgba(180, 188, 158, 0.62)', stroke: 'rgba(150, 158, 128, 0.32)' },
+                { center: 'rgba(182, 186, 184, 0.45)', edge: 'rgba(138, 144, 142, 0.68)', stroke: 'rgba(105, 110, 109, 0.38)' },
+                { center: 'rgba(185, 185, 202, 0.42)', edge: 'rgba(146, 148, 172, 0.65)', stroke: 'rgba(115, 118, 142, 0.35)' },
+                { center: 'rgba(242, 198, 176, 0.42)', edge: 'rgba(224, 160, 132, 0.65)', stroke: 'rgba(198, 130, 102, 0.38)' },
+                { center: 'rgba(232, 218, 170, 0.42)', edge: 'rgba(205, 186, 124, 0.65)', stroke: 'rgba(178, 158, 95, 0.35)' },
+                { center: 'rgba(132, 162, 182, 0.55)', edge: 'rgba(92, 126, 150, 0.80)', stroke: 'rgba(65, 95, 118, 0.45)' },
+                { center: 'rgba(142, 154, 128, 0.55)', edge: 'rgba(102, 114, 90, 0.80)', stroke: 'rgba(75, 86, 65, 0.45)' },
+                { center: 'rgba(235, 120, 110, 0.65)', edge: 'rgba(200, 60, 52, 0.88)', stroke: 'rgba(160, 30, 25, 0.55)', isAccent: true },
+                { center: 'rgba(215, 45, 55, 0.75)', edge: 'rgba(170, 12, 24, 0.94)', stroke: 'rgba(115, 5, 15, 0.65)', isAccent: true },
+                { center: 'rgba(75, 182, 186, 0.70)', edge: 'rgba(18, 132, 140, 0.92)', stroke: 'rgba(10, 95, 102, 0.60)', isAccent: true }
+            ];
+
+            function randomBetween(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            function easeInOutSine(t) {
+                return -(Math.cos(Math.PI * t) - 1) / 2;
+            }
+
+            palette.forEach((swatch, idx) => {
+                const grad = document.createElementNS(svgNS, 'radialGradient');
+                grad.setAttribute('id', `wash-grad-${idx}`);
+                grad.setAttribute('cx', '42%');
+                grad.setAttribute('cy', '38%');
+                grad.setAttribute('r', '62%');
+
+                const stop1 = document.createElementNS(svgNS, 'stop');
+                stop1.setAttribute('offset', '0%');
+                stop1.setAttribute('stop-color', swatch.center);
+
+                const stop2 = document.createElementNS(svgNS, 'stop');
+                stop2.setAttribute('offset', '100%');
+                stop2.setAttribute('stop-color', swatch.edge);
+
+                grad.appendChild(stop1);
+                grad.appendChild(stop2);
+                defs.appendChild(grad);
+            });
+
+            function buildSmoothBlobPath(cx, cy, points) {
+                const n = points.length;
+                const coords = points.map((p, i) => {
+                    const angle = (i / n) * Math.PI * 2 + p.angleOffset;
+                    return {
+                        x: cx + Math.cos(angle) * p.rx,
+                        y: cy + Math.sin(angle) * p.ry
+                    };
+                });
+
+                let d = "";
+                for (let i = 0; i < n; i++) {
+                    const p0 = coords[(i - 1 + n) % n];
+                    const p1 = coords[i];
+                    const p2 = coords[(i + 1) % n];
+                    const p3 = coords[(i + 2) % n];
+
+                    const cp1x = p1.x + (p2.x - p0.x) / 6;
+                    const cp1y = p1.y + (p2.y - p0.y) / 6;
+                    const cp2x = p2.x - (p3.x - p1.x) / 6;
+                    const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+                    if (i === 0) {
+                        d += `M ${p1.x.toFixed(1)},${p1.y.toFixed(1)} `;
+                    }
+                    d += `C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)} `;
+                }
+                return d + "Z";
+            }
+
+            const pebbles = [];
+
+            function startNewLeg(p, currentTime, isInitial) {
+                const currentH = window.innerHeight;
+                const currentW = window.innerWidth;
+
+                p.startY = isInitial ? randomBetween(0, currentH) : p.y;
+                p.targetY = p.goingUp
+                    ? randomBetween(p.baseRadius * 0.2, currentH * 0.22)
+                    : randomBetween(currentH * 0.78, currentH - p.baseRadius * 0.2);
+
+                p.startX = isInitial ? randomBetween(40, currentW - 40) : p.x;
+                const sway = randomBetween(-110, 110);
+                p.targetX = Math.max(40, Math.min(currentW - 40, p.startX + sway));
+
+                p.legDuration = randomBetween(7000, 13000);
+                p.legStartTime = currentTime;
+            }
+
+            for (let i = 0; i < shapeCount; i++) {
+                const swatchIndex = (i % 5 === 0)
+                    ? palette.length - 1 - (i % 3)
+                    : i % (palette.length - 3);
+                const swatch = palette[swatchIndex];
+
+                const baseRadius = swatch.isAccent ? randomBetween(35, 105) : randomBetween(55, 190);
+                const pathEl = document.createElementNS(svgNS, 'path');
+                pathEl.setAttribute('class', 'wash-pebble');
+                pathEl.setAttribute('fill', `url(#wash-grad-${swatchIndex})`);
+                pathEl.setAttribute('stroke', swatch.stroke);
+                pathEl.setAttribute('stroke-width', '1.5');
+                canvas.appendChild(pathEl);
+
+                const nodes = Array.from({ length: 6 }, () => ({
+                    baseRx: baseRadius * randomBetween(0.75, 1.25),
+                    baseRy: baseRadius * randomBetween(0.75, 1.25),
+                    morphAmp: baseRadius * randomBetween(0.14, 0.26),
+                    morphSpeed: randomBetween(0.0008, 0.0016),
+                    phase: randomBetween(0, Math.PI * 2),
+                    angleJitter: randomBetween(-0.18, 0.18)
+                }));
+
+                const pebble = {
+                    el: pathEl,
+                    baseRadius: baseRadius,
+                    x: 0,
+                    y: 0,
+                    goingUp: i % 2 === 0,
+                    nodes: nodes
+                };
+
+                startNewLeg(pebble, performance.now(), true);
+                pebbles.push(pebble);
+            }
+
+            function animate(time) {
+                for (let i = 0; i < pebbles.length; i++) {
+                    const p = pebbles[i];
+                    const elapsed = time - p.legStartTime;
+                    const progress = Math.min(elapsed / p.legDuration, 1);
+                    const eased = easeInOutSine(progress);
+
+                    p.y = p.startY + (p.targetY - p.startY) * eased;
+                    p.x = p.startX + (p.targetX - p.startX) * eased;
+
+
+                    const stretchFactor = Math.sin(progress * Math.PI) * 0.16;
+                    const animatedPoints = p.nodes.map(node => {
+                        const wave = Math.sin(time * node.morphSpeed + node.phase);
+                        const cosWave = Math.cos(time * node.morphSpeed * 0.8 + node.phase);
+                        return {
+                            rx: (node.baseRx + wave * node.morphAmp) * (1 - stretchFactor * 0.5),
+                            ry: (node.baseRy + cosWave * node.morphAmp) * (1 + stretchFactor),
+                            angleOffset: node.angleJitter + wave * 0.08
+                        };
+                    });
+                    p.el.setAttribute('d', buildSmoothBlobPath(p.x, p.y, animatedPoints));
+                    if (progress >= 1) {
+                        p.goingUp = !p.goingUp;
+                        startNewLeg(p, time, false);
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            requestAnimationFrame(animate);
+        })();
+    </script>
+</body>
+
+</html>
